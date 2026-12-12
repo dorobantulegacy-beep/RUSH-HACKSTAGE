@@ -1,0 +1,4 @@
+interface:
+  display_name: "RUSH · Performanță media"
+  short_description: "Benchmark pentru randare și resurse"
+  default_prompt: "Folosește $rush-media-performance și măsoară 1080p și 720p pe același EDL demo."

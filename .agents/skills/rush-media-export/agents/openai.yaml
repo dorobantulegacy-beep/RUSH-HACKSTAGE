@@ -1,0 +1,4 @@
+interface:
+  display_name: "RUSH · Export media"
+  short_description: "ZIP local și actualizare după rerandare"
+  default_prompt: "Folosește $rush-media-export și verifică actualizarea ZIP-ului după reordonarea slide-urilor."

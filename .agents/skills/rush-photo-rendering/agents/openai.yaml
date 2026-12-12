@@ -1,0 +1,4 @@
+interface:
+  display_name: "RUSH · Randare carusel"
+  short_description: "Crop, preseturi, copertă și watermark"
+  default_prompt: "Folosește $rush-photo-rendering și verifică încadrarea și lizibilitatea copertei demo."

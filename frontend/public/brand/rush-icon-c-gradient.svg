@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512" fill="none">
+  <defs>
+    <linearGradient id="rushIconCBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FF8C22"/>
+      <stop offset="52%" stop-color="#FF642D"/>
+      <stop offset="100%" stop-color="#FF3B37"/>
+    </linearGradient>
+  </defs>
+  <rect x="0" y="0" width="512" height="512" rx="116" fill="url(#rushIconCBg)"/>
+  <text x="242" y="314" text-anchor="middle" fill="#0B0B0C" font-family="'SF Pro Display', 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="272" font-weight="800" letter-spacing="-8">r</text>
+  <path d="M 86 376 L 274 376 L 292 396 L 326 276 L 362 404 L 380 376 L 426 376" stroke="#0B0B0C" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

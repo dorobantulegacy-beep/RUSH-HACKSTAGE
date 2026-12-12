@@ -1,0 +1,4 @@
+interface:
+  display_name: "RUSH · Contracte media"
+  short_description: "Scheme AI, EDL și pachetul randat"
+  default_prompt: "Folosește $rush-media-contract și verifică forma EDL și maparea originalelor pentru primul test integrat."

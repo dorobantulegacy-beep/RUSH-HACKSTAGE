@@ -1,0 +1,19 @@
+{
+  "avoid_photo_ids": [
+    "foto_07_blur_backup.jpg"
+  ],
+  "near_duplicate_groups": [
+    [
+      "foto_01_hero.jpg",
+      "foto_04_pyro_wide.jpg"
+    ],
+    [
+      "foto_02_crowd.jpg",
+      "foto_06_final_lights.jpg"
+    ],
+    [
+      "foto_03_closeup.jpg",
+      "foto_05_artist_detail.jpg"
+    ]
+  ]
+}

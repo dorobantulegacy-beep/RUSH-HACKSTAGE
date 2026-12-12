@@ -1,0 +1,1113 @@
+{
+  "version": 1,
+  "festival_id": "beach-please",
+  "dataset": {
+    "raw_photos": 460,
+    "edited_photos": 540,
+    "edited_reels": 150,
+    "photo_captions": 100,
+    "video_captions": 150,
+    "raw_source": "embedded_jpeg"
+  },
+  "color_grading": {
+    "measurement": "Diferențe agregate între colecții. Claritatea este log1p din varianța Laplacianului.",
+    "features": {
+      "exposure": {
+        "raw_median": 0.347176,
+        "edited_median": 0.347897,
+        "delta_median": 0.000721,
+        "raw_mean": 0.344812,
+        "edited_mean": 0.358396,
+        "delta_mean": 0.013584
+      },
+      "contrast": {
+        "raw_median": 0.204722,
+        "edited_median": 0.234296,
+        "delta_median": 0.029574,
+        "raw_mean": 0.20062,
+        "edited_mean": 0.231825,
+        "delta_mean": 0.031206
+      },
+      "saturation": {
+        "raw_median": 0.29026,
+        "edited_median": 0.419366,
+        "delta_median": 0.129106,
+        "raw_mean": 0.30136,
+        "edited_mean": 0.440931,
+        "delta_mean": 0.139571
+      },
+      "warmth": {
+        "raw_median": -0.018035,
+        "edited_median": 0.026757,
+        "delta_median": 0.044792,
+        "raw_mean": -0.0193,
+        "edited_mean": 0.029697,
+        "delta_mean": 0.048997
+      },
+      "tint": {
+        "raw_median": 0.024729,
+        "edited_median": 0.001151,
+        "delta_median": -0.023578,
+        "raw_mean": 0.03212,
+        "edited_mean": 0.00619,
+        "delta_mean": -0.02593
+      },
+      "sharpness": {
+        "raw_median": 6.836423,
+        "edited_median": 7.126499,
+        "delta_median": 0.290076,
+        "raw_mean": 6.757514,
+        "edited_mean": 7.061383,
+        "delta_mean": 0.303869
+      }
+    }
+  },
+  "photo_caption_examples": [
+    {
+      "caption": "From sunset to sundown, from the first beat to the final drop, the energy never dipped. You were electric, no wonder our headliners couldn’t stop watching the crowd ⚡️",
+      "example_id": "Postare 01"
+    },
+    {
+      "caption": "Three consecutive years. Three incredible YEAT performances. Which one was your favorite? 👇",
+      "example_id": "Postare 02"
+    },
+    {
+      "caption": "The front row energy was unmatched this year ⚡️",
+      "example_id": "Postare 03"
+    },
+    {
+      "caption": "Some shows stay with us for so long after they’re done 🔥",
+      "example_id": "Postare 04"
+    },
+    {
+      "caption": "Some pics only make sense if you know where and when they were taken.",
+      "example_id": "Postare 05"
+    },
+    {
+      "caption": "There’s a type of energy you can never forget. JELEEL brought that to the stage 💚",
+      "example_id": "Postare 06"
+    },
+    {
+      "caption": "Our favorite things to look at on a Friday night: the mainstage, the crowd, the promenade and the gate to the best experiences of your life",
+      "example_id": "Postare 07"
+    },
+    {
+      "caption": "@sofaygo really brought that rockstar energy to the stage ⚡️",
+      "example_id": "Postare 08"
+    },
+    {
+      "caption": "This was #BeachPlease 2026! More than we could ever put into words. Thank you for everything! See you next year ❤️‍🔥",
+      "example_id": "Postare 09"
+    },
+    {
+      "caption": "Strangers that feel like family, nights that feel like dreams 💙",
+      "example_id": "Postare 10"
+    },
+    {
+      "caption": "@nemzzz_ did some drilling in the rain on our stage and we loved it! 📣",
+      "example_id": "Postare 100"
+    },
+    {
+      "caption": "Sometimes what you wish for is exactly what happens ⚡️",
+      "example_id": "Postare 11"
+    },
+    {
+      "caption": "One place to do them all. That’s what we promised and that’s what we gave you 🤍",
+      "example_id": "Postare 12"
+    },
+    {
+      "caption": "Love sitting front row at #BeachPlease ♥️ Stay together until next year, we wanna see you again 🔥",
+      "example_id": "Postare 13"
+    },
+    {
+      "caption": "From daylight to golden hour, from midnight to sunrise. We lived & loved our way through every second of it.",
+      "example_id": "Postare 14"
+    },
+    {
+      "caption": "Carti who got you smiling like that?",
+      "example_id": "Postare 15"
+    },
+    {
+      "caption": "Do you remember how it felt to be part of the best crowd in the world? 🔥",
+      "example_id": "Postare 16"
+    },
+    {
+      "caption": "Sunsets used to hit different a while back ☀️",
+      "example_id": "Postare 17"
+    },
+    {
+      "caption": "This performance will go down in history ❤️‍🔥",
+      "example_id": "Postare 18"
+    },
+    {
+      "caption": "In the ends it’s all about the people you shared the best time of your life with.",
+      "example_id": "Postare 19"
+    },
+    {
+      "caption": "Staying fresh & having fun for 5 days straight has never been this easy before @oldspice_ro",
+      "example_id": "Postare 20"
+    },
+    {
+      "caption": "Moments like these still live in our mind rent free. We have only 10 months left until we see you again.",
+      "example_id": "Postare 21"
+    },
+    {
+      "caption": "This show was so iconic the world called it an earthquake ⚡️",
+      "example_id": "Postare 22"
+    },
+    {
+      "caption": "We felt the breeze throughout the festival thanks to @headandshouldersro 💨",
+      "example_id": "Postare 23"
+    },
+    {
+      "caption": "Day or night, these were always among our favorite spots: the @lidlromania Padel Court, the Lidl store, and the Lidl Hub 💛\n#LidlRomania #ThisLidlLife",
+      "example_id": "Postare 24"
+    },
+    {
+      "caption": "Some memories stay with you forever. The @banca_transilvania Corner has seen a lot of them coming to life!",
+      "example_id": "Postare 25"
+    },
+    {
+      "caption": "You just had to be there. If you missed it this year, see you next year. If you were here… we miss you ❤️‍🩹",
+      "example_id": "Postare 26"
+    },
+    {
+      "caption": "No other boys like ours our there 🚀",
+      "example_id": "Postare 27"
+    },
+    {
+      "caption": "You, yeah you. Were you in the crowd at Quavo’s show?",
+      "example_id": "Postare 28"
+    },
+    {
+      "caption": "Not just a venue, not just a festival, a place to live your freedom all summer long 🤍",
+      "example_id": "Postare 29"
+    },
+    {
+      "caption": "Some people headline the mainstage, others headline the padel court. But they’re all having fun! #ThisLidlLife 💙",
+      "example_id": "Postare 30"
+    },
+    {
+      "caption": "What does it take for the crowd to go crazy? Two people that make one cool thing called OCULT.",
+      "example_id": "Postare 31"
+    },
+    {
+      "caption": "Here’s your reminder that there are no girls cooler than our #BeachPlease girls 🖤",
+      "example_id": "Postare 32"
+    },
+    {
+      "caption": "Remember when having fun was so izi? Now you can still do it on @emagromania 🩵",
+      "example_id": "Postare 33"
+    },
+    {
+      "caption": "What if you could Live Más everyday for the rest of the summer? With @tacobellro you can 💜",
+      "example_id": "Postare 34"
+    },
+    {
+      "caption": "Would you have ever thought, when you were a kid, that one day you’d be sitting at the world’s biggest hip-hop festival, eating your favorite @lotto_snacks childhood snacks? Well, it happened 💛",
+      "example_id": "Postare 35"
+    },
+    {
+      "caption": "We were all living in the NBN world 🔥",
+      "example_id": "Postare 36"
+    },
+    {
+      "caption": "Always keep an eye on what matters, the mainstage, the crowd & the @cocacolaromania corner ❤️\n#ColaColaOnTour",
+      "example_id": "Postare 37"
+    },
+    {
+      "caption": "We miss spending the sunset with you ☀️",
+      "example_id": "Postare 38"
+    },
+    {
+      "caption": "We had fun everywhere, not just in front of the stage! Did you stop by the @headandshouldersro spot? 💧🌊",
+      "example_id": "Postare 39"
+    },
+    {
+      "caption": "Some things don’t make sense anywhere else. Remember Banana Man?",
+      "example_id": "Postare 40"
+    },
+    {
+      "caption": "Remember when getting your @redbullro energy dose meant you were headed to the MainStage soon? 💙",
+      "example_id": "Postare 41"
+    },
+    {
+      "caption": "Remember when your only job was to stay fresh at the @headandshouldersro corner to watch as many shows as possible? 💙",
+      "example_id": "Postare 42"
+    },
+    {
+      "caption": "A world of your dreams everywhere you looked 🎡",
+      "example_id": "Postare 43"
+    },
+    {
+      "caption": "Feeling like going on a memories tour? Just Grab a @cocacolaromania ❤️",
+      "example_id": "Postare 44"
+    },
+    {
+      "caption": "There was a time when people would ask what we did last night and we could show them this.",
+      "example_id": "Postare 45"
+    },
+    {
+      "caption": "How risky can you get? Let’s have more fun while the summer’s still going strong 🚀",
+      "example_id": "Postare 46"
+    },
+    {
+      "caption": "How our friday night gang used to look like ⚡️",
+      "example_id": "Postare 47"
+    },
+    {
+      "caption": "A clear way to the mainstage and a cold @tuborgsound in our hands, that was all we needed 💚",
+      "example_id": "Postare 48"
+    },
+    {
+      "caption": "Take us back to the night when the sky was red ❤️",
+      "example_id": "Postare 49"
+    },
+    {
+      "caption": "What if things could be easy forever? @emagromania makes sure some of them are 💙",
+      "example_id": "Postare 50"
+    },
+    {
+      "caption": "TYLA really have us some SASS tonight 💕",
+      "example_id": "Postare 51"
+    },
+    {
+      "caption": "Vă mulțumim tuturor pentru această ediție minunată! Ați fost un public extraordinar! Pe 16 iulie, peste 3 zile, vă așteptăm pe toți la Marea Deschidere Nibiru unde aveți acces gratuit pe promenadă 🩷",
+      "example_id": "Postare 52"
+    },
+    {
+      "caption": "Not a single drop of energy went to waste at #BeachPlease⚡️ @redbullro",
+      "example_id": "Postare 53"
+    },
+    {
+      "caption": "Games, competitions, good vibes and all the snacks you could ask for. The @lidlromania corner kept the festival going all day long. 🛒⚡",
+      "example_id": "Postare 54"
+    },
+    {
+      "caption": "@nusuntian pulled up. You showed up. ❤️‍🔥 Thanks to everyone who came by the @originalbumbu corner for the meet & greet. 🙌🏻",
+      "example_id": "Postare 55"
+    },
+    {
+      "caption": "Main character energy only ✨",
+      "example_id": "Postare 56"
+    },
+    {
+      "caption": "If having fun was a competition, #BeachPlease festival-goers would win every time. 🦋🪸⭐️",
+      "example_id": "Postare 57"
+    },
+    {
+      "caption": "This is our world of freedom ❤️",
+      "example_id": "Postare 58"
+    },
+    {
+      "caption": "On Tour #BeachPlease with @cocacolaromania",
+      "example_id": "Postare 59"
+    },
+    {
+      "caption": "We love our #BeachPlease love stories 💕",
+      "example_id": "Postare 60"
+    },
+    {
+      "caption": "Ramai conectat la momentele tale favorite din festival cu @orangeromania 🧡",
+      "example_id": "Postare 61"
+    },
+    {
+      "caption": "Is your crew tired? Carry them into DAY 4 and lessgoooo 🚀",
+      "example_id": "Postare 62"
+    },
+    {
+      "caption": "Look, it’s our favorite time of the day ☀️",
+      "example_id": "Postare 63"
+    },
+    {
+      "caption": "Ne pregătim pentru ultima zi de distracție la #BeachPlease din acest an! Mâine, când ajungeți acasă, îmbrățișați persoanele dragi, spuneți-le ce ați trăit aici în acest weekend și cât de mult înseamnă ei pentru voi.",
+      "example_id": "Postare 64"
+    },
+    {
+      "caption": "#BeachPlease people, you were AMAZING last night! Ready to do it one more time? 🤘",
+      "example_id": "Postare 65"
+    },
+    {
+      "caption": "@sheckwes got everyone calling after that show ⚡️",
+      "example_id": "Postare 66"
+    },
+    {
+      "caption": "That energy was insane, @praiseche ⚡️⚡️⚡️",
+      "example_id": "Postare 67"
+    },
+    {
+      "caption": "Ready for our last sunset together? See you soon ☀️",
+      "example_id": "Postare 68"
+    },
+    {
+      "caption": "Sensational.",
+      "example_id": "Postare 69"
+    },
+    {
+      "caption": "Peste tot, dar nicaieri nu e ca la #BeachPlease 🙌🏻",
+      "example_id": "Postare 70"
+    },
+    {
+      "caption": "Say HUNCHOOOO 🔥",
+      "example_id": "Postare 71"
+    },
+    {
+      "caption": "Welcome to the city of freedom 🚀",
+      "example_id": "Postare 72"
+    },
+    {
+      "caption": "We absolutely know how to put on a show ❤️‍🔥🔥 #BeachPlease",
+      "example_id": "Postare 73"
+    },
+    {
+      "caption": "The sunset at Beach, Please! is one of our favorite views in the world ☀️",
+      "example_id": "Postare 74"
+    },
+    {
+      "caption": "He was music.\nPhotos by @reflectiwe",
+      "example_id": "Postare 75"
+    },
+    {
+      "caption": "Ready for another day in our world of freedom? See you at DAY 3 of Beach, Please! 🚀",
+      "example_id": "Postare 76"
+    },
+    {
+      "caption": "Are you ready for #BeachPlease day 3? ❤️‍🔥",
+      "example_id": "Postare 77"
+    },
+    {
+      "caption": "DAY 2 MAINSTAGE RECAP ❤️‍🔥 #BeachPlease",
+      "example_id": "Postare 78"
+    },
+    {
+      "caption": "Drop a 🩷 in the comment section if your current location is #BeachPlease 🫶🏻🫶🏻🫶🏻",
+      "example_id": "Postare 79"
+    },
+    {
+      "caption": "@playboicarti really knows how to make an entrance! 😮‍💨 #BeachPlease\n📷 @tediousvisuals",
+      "example_id": "Postare 80"
+    },
+    {
+      "caption": "We made it happen 🔥",
+      "example_id": "Postare 81"
+    },
+    {
+      "caption": "We’ve done the impossible. ❤️‍🔥 Thank you, @playboicarti",
+      "example_id": "Postare 82"
+    },
+    {
+      "caption": "We turned the night into day! ⚡️⚡️⚡️",
+      "example_id": "Postare 83"
+    },
+    {
+      "caption": "On top of the world and right in the center of our hearts ❤️",
+      "example_id": "Postare 84"
+    },
+    {
+      "caption": "Mai fresh cu fiecare editie de festival ❤️‍🔥 @puya_dragos",
+      "example_id": "Postare 85"
+    },
+    {
+      "caption": "Look who came to say hi, the best crowd in the world 💚",
+      "example_id": "Postare 86"
+    },
+    {
+      "caption": "Thank you, @theslumpgod 💙",
+      "example_id": "Postare 87"
+    },
+    {
+      "caption": "Can you believe this is the vibe on ESSENCE stage? 🥵",
+      "example_id": "Postare 88"
+    },
+    {
+      "caption": "It’s getting tighter and tighter 🔥🔥🔥 Are you in the crowd? 👇",
+      "example_id": "Postare 89"
+    },
+    {
+      "caption": "One call was not enough! Welcome back to @beachplease ❤️‍🔥 @richamiri",
+      "example_id": "Postare 90"
+    },
+    {
+      "caption": "It’s almost midnight. Can you feel it? 🌡️",
+      "example_id": "Postare 91"
+    },
+    {
+      "caption": "@jeleeeel really dove in this show 🌊",
+      "example_id": "Postare 92"
+    },
+    {
+      "caption": "We missed watching the sunset with you ❤️‍🔥",
+      "example_id": "Postare 93"
+    },
+    {
+      "caption": "Can you feel it? The night is slowly coming down upon us 💗",
+      "example_id": "Postare 94"
+    },
+    {
+      "caption": "Next time they ask for a photo of your favorite city, show them this post 📍",
+      "example_id": "Postare 95"
+    },
+    {
+      "caption": "Step through our gates into the World of Beach, Please! ❤️‍🔥",
+      "example_id": "Postare 96"
+    },
+    {
+      "caption": "We’re on for tonight! Get ready ⚡️⚡️⚡️",
+      "example_id": "Postare 97"
+    },
+    {
+      "caption": "Ready to walk our promenade again? See you in less than an hour ❤️",
+      "example_id": "Postare 98"
+    },
+    {
+      "caption": "This is how you close the night! Thank you, @ynysebi 💚",
+      "example_id": "Postare 99"
+    }
+  ],
+  "photo_caption_stats": {
+    "count": 100,
+    "mean_chars": 71.72,
+    "mean_words": 11.86,
+    "median_words": 11.0,
+    "multiline": 4,
+    "questions": 25,
+    "with_mentions": 31,
+    "hashtag_frequency": {
+      "#beachplease": 15,
+      "#thislidllife": 2,
+      "#lidlromania": 1,
+      "#colacolaontour": 1
+    }
+  },
+  "video_playbook": {
+    "mean_reel_duration_sec": 37.221,
+    "median_reel_duration_sec": 26.526,
+    "mean_shot_duration_sec": 4.396,
+    "mean_cuts_per_reel": 7.467,
+    "detected_cuts": 1120,
+    "scene_detection": {
+      "fps": 8,
+      "score_threshold": 0.3,
+      "min_gap_sec": 0.3
+    },
+    "caption_examples": [
+      {
+        "caption": "Day 0 vibe is LIT ❤️‍🔥",
+        "example_id": "2024-07-10_C9QIbTkowIz"
+      },
+      {
+        "caption": "Hai, Betooo! 💚 live pe ESSENCE STAGE #BeachPlease - Day 0",
+        "example_id": "2024-07-10_C9QTauGIn7z"
+      },
+      {
+        "caption": "Ati fost un public minunat! ✨ #BeachPlease @nouaunspe",
+        "example_id": "2024-07-11_C9QoWupoQQz"
+      },
+      {
+        "caption": "This is just the beginning 🔥 #BeachPlease Day 1",
+        "example_id": "2024-07-11_C9S5CT0oYel"
+      },
+      {
+        "caption": "Mainstage crowd on fire for @petrestefan_11 ❤️‍🔥",
+        "example_id": "2024-07-11_C9S8sAvI-DT"
+      },
+      {
+        "caption": "You should be here! 🙌🏻 #BeachPlease",
+        "example_id": "2024-07-11_C9SpC-LIRGJ"
+      },
+      {
+        "caption": "Daca esti la #BeachPlease esti in locul potrivit ❤️‍🔥",
+        "example_id": "2024-07-11_C9SssGXIbo4"
+      },
+      {
+        "caption": "name a better family duo 👌🏻",
+        "example_id": "2024-07-11_C9SwZiZIjV0"
+      },
+      {
+        "caption": "back to you, @yeat 🫶🏻 #BeachPlease",
+        "example_id": "2024-07-12_C9TEInEIbEV"
+      },
+      {
+        "caption": "Miss #Saxobeat 🎷 @alexandrastan moment at #BeachPlease",
+        "example_id": "2024-07-12_C9TYV6iIeLg"
+      },
+      {
+        "caption": "ENVOLVER live on the #BeachPlease stage 🚀",
+        "example_id": "2024-07-12_C9VepyEKxcW"
+      },
+      {
+        "caption": "Anitta going out with a BANG 💣 at #BeachPlease ❤️‍🔥",
+        "example_id": "2024-07-12_C9VeV7bqMb5"
+      },
+      {
+        "caption": "Better late than never at #BeachPlease 🙌🏻\n🎫 Tickets presale for 2025 starts today at 10:30 EEST",
+        "example_id": "2024-07-12_C9VHdEWIdme"
+      },
+      {
+        "caption": "#BeachPlease este experienta verii pe care nu poti sa o ratezi! ❤️‍🔥 Am pus in vanzare primele bilete pentru editia din 2025! 🔥 Prinde bilet la cel mai mic pret in perioada de PRE-SALE! 🎫",
+        "example_id": "2024-07-12_C9ViHVpqAqA"
+      },
+      {
+        "caption": "Rich Amiri’s entrance on the #BeachPlease mainstage 😮‍💨💚",
+        "example_id": "2024-07-12_C9VLPohIA_T"
+      },
+      {
+        "caption": "@spinall keeping the spirits up at #BeachPlease 🚀🎉",
+        "example_id": "2024-07-12_C9VOntLIbRX"
+      },
+      {
+        "caption": "@liltjay moment on the #BeachPlease stage Day 2 ❤️‍🔥",
+        "example_id": "2024-07-13_C9V0gHSIsve"
+      },
+      {
+        "caption": "Doar din ce in ce mai bine la #BeachPlease ❤️‍🔥🚀",
+        "example_id": "2024-07-13_C9V4DtiIn1e"
+      },
+      {
+        "caption": "@inna e acasa la #BeachPlease 🐚🪸",
+        "example_id": "2024-07-13_C9VmtniKK13"
+      },
+      {
+        "caption": "GUCCI MANE super fly at #BeachPlease 🚀",
+        "example_id": "2024-07-13_C9W4rxCIqNH"
+      },
+      {
+        "caption": "@puya_dragos 💰💸 #BeachPlease\n🎫 Am pus in vanzare bilete PRE-SALE petru 2025! Cumpara acum la cel mai mic pret!",
+        "example_id": "2024-07-13_C9WDnIBqtZc"
+      },
+      {
+        "caption": "Special performance @raresmaris x @cocacolaromania at #BeachPlease ⚡️❤️",
+        "example_id": "2024-07-14_C9aje0woc1L"
+      },
+      {
+        "caption": "VOILA live at #BeachPlease 💕",
+        "example_id": "2024-07-14_C9aXVtvo-P6"
+      },
+      {
+        "caption": "Am prins rasaritul cu @yung_mgl la #BeachPlease 🌞",
+        "example_id": "2024-07-14_C9ZfiOGoOvN"
+      },
+      {
+        "caption": "S-a facut istorie la #BeachPlease Day 0 ❤️‍🔥",
+        "example_id": "2025-07-10_DL54i2HIo4v"
+      },
+      {
+        "caption": "#BeachPlease crowd, you are writing history tonight 🇷🇴",
+        "example_id": "2025-07-10_DL5v7aJIgE3"
+      },
+      {
+        "caption": "The #BeachPlease crowd showing a warm welcome to the one and only SWAE LEE ❤️‍🔥",
+        "example_id": "2025-07-10_DL5zRxVIgXb"
+      },
+      {
+        "caption": "Welcome back, @yeat 🚁❤️‍🔥",
+        "example_id": "2025-07-10_DL75lA2o643"
+      },
+      {
+        "caption": "@swaelee is definitely unforgettable! 🔥❤️‍🔥",
+        "example_id": "2025-07-10_DL8Cj05oKqe"
+      },
+      {
+        "caption": "@nouaunspe warming up the crowd for the second day of #BeachPlease 🔥",
+        "example_id": "2025-07-11_DL-ciVqIysr"
+      },
+      {
+        "caption": "@mira, welcome to #BeachPlease ❤️‍🔥",
+        "example_id": "2025-07-11_DL-hGhAIYlI"
+      },
+      {
+        "caption": "Welcome back, @liltjay 💙💙💙",
+        "example_id": "2025-07-11_DL-pxn7IDmZ"
+      },
+      {
+        "caption": "@yeat brought the house down on the first day of #BeachPlease ❤️‍🔥🚀",
+        "example_id": "2025-07-11_DL-ShRgIAw9"
+      },
+      {
+        "caption": "YEAT was FLAWLESS on our mainstage 💚 #BeachPlease",
+        "example_id": "2025-07-11_DL8fzuZo7Io"
+      },
+      {
+        "caption": "Young Thug performing on mainstage was on another level 🔥",
+        "example_id": "2025-07-11_DL8iqGOo2BG"
+      },
+      {
+        "caption": "Our mainstage was on fire tonight ❤️‍🔥",
+        "example_id": "2025-07-11_DL8luBSI1cs"
+      },
+      {
+        "caption": "Gaseste pe cineva care se uita la tine cum se uita @erikaaaisac la @yung_mgl atunci cand e pe scena 👌🏻",
+        "example_id": "2025-07-11_DL8wlUeIqGO"
+      },
+      {
+        "caption": "Romania, you should feel proud tonight ❤️‍🔥",
+        "example_id": "2025-07-11_DL8Y5YvovW0"
+      },
+      {
+        "caption": "We can’t get @liltjay out of our minds — and we don’t even want to! ❤️‍🔥",
+        "example_id": "2025-07-12_DL-2BTWIxrV"
+      },
+      {
+        "caption": "Welcome to #BeachPlease, @21savage 💙",
+        "example_id": "2025-07-12_DL-4SDqoUrM"
+      },
+      {
+        "caption": "We have a real ROCKSTAR on our mainstage 🚀🚀🚀",
+        "example_id": "2025-07-12_DL-7CT8odBz"
+      },
+      {
+        "caption": "La #BeachPlease suntem FRESH de la inceput pana la sfarsit 🧊",
+        "example_id": "2025-07-12_DL_U9ytIQcI"
+      },
+      {
+        "caption": "@inna 🖤🖤🖤",
+        "example_id": "2025-07-12_DMBZk69IbNF"
+      },
+      {
+        "caption": "The #BeachPlease crowd loves to say HEYY to you, @lilbaby 👋",
+        "example_id": "2025-07-13_DMBrDy4oQAz"
+      },
+      {
+        "caption": "A$AP FOREVER ❤️‍🔥 #BeachPlease",
+        "example_id": "2025-07-13_DMDCcrvo19r"
+      },
+      {
+        "caption": "This is #BeachPlease 🚀 Glad to see all of you BACK! 💚",
+        "example_id": "2026-07-08_DairsloMKR9"
+      },
+      {
+        "caption": "DJ NANO is back and the ground is shakingggg 🚀🚀🚀",
+        "example_id": "2026-07-08_DaiwhbSMdru"
+      },
+      {
+        "caption": "Să trăiască Beach, Please! ❤️‍🔥",
+        "example_id": "2026-07-09_Dai-6U7Mmk6"
+      },
+      {
+        "caption": "The whole crowd doing the BETO DANCE 🔥🍑",
+        "example_id": "2026-07-09_DajHLn7sH1W"
+      },
+      {
+        "caption": "Când te întreabă ce faci după ce se termină 💤",
+        "example_id": "2026-07-09_DajjP84s3NX"
+      },
+      {
+        "caption": "Așa a arătat realitatea noastră în Beach, Please! Day 0 cu @petrestefan_11 ❤️‍🩹",
+        "example_id": "2026-07-09_DajQlryM77p"
+      },
+      {
+        "caption": "Thank you @rava.rva for ending our night like this 🖤",
+        "example_id": "2026-07-09_DajYShGsQC-"
+      },
+      {
+        "caption": "Ready to enter a new world of entertainment? Just head over to the @banca_transilvania corner 😍",
+        "example_id": "2026-07-09_Dak_-HQM7TA"
+      },
+      {
+        "caption": "Guess who’s bringing his aura to Beach, Please! 😏",
+        "example_id": "2026-07-09_DakiffWMbid"
+      },
+      {
+        "caption": "Tonight is gonna be amazing! Even if you’re not here, it can be amazing for you too! Starting at 7PM you can get your pre-sale ticket for 2027 with only 99€ 🎫",
+        "example_id": "2026-07-09_DakR0KPstve"
+      },
+      {
+        "caption": "Each person in our crowd și AMAZING and we love seeing you live your freedom!",
+        "example_id": "2026-07-09_DakT_sJsN9-"
+      },
+      {
+        "caption": "AMR 3 ore pana la PRE-SALE 2027 cu pretul biletelor începând de la doar 99€ 💅",
+        "example_id": "2026-07-09_DaktV5ds0nQ"
+      },
+      {
+        "caption": "May you always feel forever young ❤️‍🔥",
+        "example_id": "2026-07-09_DalanMkMDAr"
+      },
+      {
+        "caption": "@apollored1 welcome to #BeachPlease ❤️",
+        "example_id": "2026-07-09_DalC72EsiCu"
+      },
+      {
+        "caption": "Nothing can break our spirit ⚡️",
+        "example_id": "2026-07-09_DaldkuQMspc"
+      },
+      {
+        "caption": "Va asteptam la cornerul @emagromania de la #BeachPlease",
+        "example_id": "2026-07-09_Dale-BRMdp6"
+      },
+      {
+        "caption": "@nemzzz_ is is straight drilling on our mainstage 🎤",
+        "example_id": "2026-07-09_DalhQmJsXkQ"
+      },
+      {
+        "caption": "Live your freedom at #BeachPlease ❤️‍🔥",
+        "example_id": "2026-07-09_DalPNA_MZGa"
+      },
+      {
+        "caption": "Vă rugăm, nu atingeți artistul decât dacă aveți bilet la #BeachPlease 2027 sau sunteți @antonia ❤️‍🔥",
+        "example_id": "2026-07-09_DalVrkksXH6"
+      },
+      {
+        "caption": "Were you here to hear this flow? 🔥",
+        "example_id": "2026-07-10_Dal5rdQMraA"
+      },
+      {
+        "caption": "You don’t need to see his face to know who it is 🖤",
+        "example_id": "2026-07-10_Dal8fBNszbb"
+      },
+      {
+        "caption": "He started to cry on the #BeachPlease stage 🫶🏻",
+        "example_id": "2026-07-10_Daliwn1sWoM"
+      },
+      {
+        "caption": "La Beach, Please! când soarele răsare nimeni nu doarme 🌅",
+        "example_id": "2026-07-10_Dalk_0_syfa"
+      },
+      {
+        "caption": "backstage interview with @apollored1 🎙️",
+        "example_id": "2026-07-10_DalqOU0sHNG"
+      },
+      {
+        "caption": "Știi cine e, știi de unde vine, știi pe ce sparge banii ❤️",
+        "example_id": "2026-07-10_DalyMIxsQzE"
+      },
+      {
+        "caption": "Update about Playboi Carti’s performance at Beach, Please!",
+        "example_id": "2026-07-10_Dam3V9YMgww"
+      },
+      {
+        "caption": "Ready for DAY 2 of Beach, Please!? We can’t wait to see you 💚",
+        "example_id": "2026-07-10_Dam_H-2MJb4"
+      },
+      {
+        "caption": "Secure your PRE-SALE ticket now at the lowest price and get ready for the festival you won’t stop thinking about.\nYour future self will thank you for this. ❤️‍🔥",
+        "example_id": "2026-07-10_Dan-cS5sPrx"
+      },
+      {
+        "caption": "Hi, @richamiri, we missed you 💚",
+        "example_id": "2026-07-10_Dan35c2ssmN"
+      },
+      {
+        "caption": "Need any more reminders? We are almost sold out on our 99€ price category 🚀",
+        "example_id": "2026-07-10_Dan3ETUs_gC"
+      },
+      {
+        "caption": "Step into our new world. It’s infinite ❤️",
+        "example_id": "2026-07-10_DanjO9bMw4c"
+      },
+      {
+        "caption": "We loved NEMZZZ’s performance at Beach, Please! 🔥 Looking forward to see in him again ❤️‍🔥",
+        "example_id": "2026-07-10_DanTHFCMzRw"
+      },
+      {
+        "caption": "Beach, Please! people, we missed you ❤️‍🔥🥹",
+        "example_id": "2026-07-10_DanveqjMZ8O"
+      },
+      {
+        "caption": "Important update! PLAYBOI CARTI will perform today ⚡️",
+        "example_id": "2026-07-10_DanVqCaMhAn"
+      },
+      {
+        "caption": "@jeleeeel rocked our mainstage 🤘",
+        "example_id": "2026-07-10_Danx28GsRUS"
+      },
+      {
+        "caption": "Ready for another full day at Beach, Please!? We are 💚",
+        "example_id": "2026-07-10_DanYx4VscIZ"
+      },
+      {
+        "caption": "Yes, this is the life with @puya_dragos 💙💙💙",
+        "example_id": "2026-07-10_DaoAEEcMaoM"
+      },
+      {
+        "caption": "This got our crowd heated up 💚",
+        "example_id": "2026-07-10_DaoEKYnsjrA"
+      },
+      {
+        "caption": "We did it like never before! Thank you, @playboicarti for an amazing performance ❤️‍🔥",
+        "example_id": "2026-07-11_Dao25ooMdAo"
+      },
+      {
+        "caption": "Name a better way to watch the sunrise. We’ll wait.",
+        "example_id": "2026-07-11_Dao2OX8sZuZ"
+      },
+      {
+        "caption": "Breaking records, rewriting history. Every edition. ❤️‍🔥 #BeachPlease",
+        "example_id": "2026-07-11_DaoaybbMAlc"
+      },
+      {
+        "caption": "Era și timpul… ❤️",
+        "example_id": "2026-07-11_DaocUIIMJ6i"
+      },
+      {
+        "caption": "Așa se joacă în cartier ⚽️",
+        "example_id": "2026-07-11_DaoHA-fMlXI"
+      },
+      {
+        "caption": "We waited so long for this vibe 🚀🚀🚀 @theslumpgod",
+        "example_id": "2026-07-11_DaoKJLiMoKv"
+      },
+      {
+        "caption": "out of this world 🔥Thank you, @yeat",
+        "example_id": "2026-07-11_DaokScRMNFr"
+      },
+      {
+        "caption": "Enough said.",
+        "example_id": "2026-07-11_DaooPTUsjam"
+      },
+      {
+        "caption": "Welcome to #BeachPlease 🙌🏻 Welcome to @nibiru.universe 🩷",
+        "example_id": "2026-07-11_DaoQeXYsg2u"
+      },
+      {
+        "caption": "Yes he did!",
+        "example_id": "2026-07-11_DaoRqx9s80L"
+      },
+      {
+        "caption": "Let me see your handssss 🚀🚀🚀",
+        "example_id": "2026-07-11_DaoSwbhs3R4"
+      },
+      {
+        "caption": "Welcome back to Beach, Please! @yeat 💚",
+        "example_id": "2026-07-11_DaoTk9Esmvp"
+      },
+      {
+        "caption": "Have you ever seen a better sunrise? We haven’t!",
+        "example_id": "2026-07-11_DaouujkMy4u"
+      },
+      {
+        "caption": "FE!N LIVE AT BEACH, PLEASE! 🚀",
+        "example_id": "2026-07-11_DaovdL9MQGS"
+      },
+      {
+        "caption": "This show was one of a kind! TOUCHÉ, @richamiri",
+        "example_id": "2026-07-11_DaoVxaBM_6Z"
+      },
+      {
+        "caption": "Who would’ve thought this was possible 5 years ago? We did! 🚀",
+        "example_id": "2026-07-11_DaowNaesA2h"
+      },
+      {
+        "caption": "No words needed for this performance ⚡️",
+        "example_id": "2026-07-11_DaoWXjisilD"
+      },
+      {
+        "caption": "There really is no one else like you, @yeat ❤️‍🔥",
+        "example_id": "2026-07-11_DaoXqviMjt4"
+      },
+      {
+        "caption": "This that new type shit ⚡️⚡️⚡️",
+        "example_id": "2026-07-11_DaoxUvssGbu"
+      },
+      {
+        "caption": "Our hearts are full! Last night was amazing! Can’t wait to do it again tonight ❤️‍🔥\nVideo by @mjafilms 🎥",
+        "example_id": "2026-07-11_Dap9szPMjHr"
+      },
+      {
+        "caption": "Experienta completa @cocacolaromania la Beach, Please! ❤️‍🔥",
+        "example_id": "2026-07-11_DapcR6Ys_A0"
+      },
+      {
+        "caption": "Nu ratati cornerul @redbullro cand ajungeti la #BeachPlease ❤️‍🔥",
+        "example_id": "2026-07-11_DapyJHmMFPD"
+      },
+      {
+        "caption": "Some of you doubted us but that’s fine. We’re gonna keep growing from one year to the next. Beach, Please! 2027 ticket prices will go up tonight 🚀",
+        "example_id": "2026-07-11_DaqABqfMdh8"
+      },
+      {
+        "caption": "O scurtă pauză de la agitație ca să ne luăm porția de energie. 🔋 Cam așa s-a văzut vibe-ul chill de la cornerul @headandshouldersro 💚",
+        "example_id": "2026-07-11_DaqADzxsGYh"
+      },
+      {
+        "caption": "Wanna see @oscarfaceit? Head over to NIBIRU ARENA for a show you don’t wanna miss ⚡️⚡️⚡️",
+        "example_id": "2026-07-11_DaqaYlusfBP"
+      },
+      {
+        "caption": "The biggest international shows. The memories you’ll talk about for years. 🌍 Don’t miss the 2027 edition! Grab your PRE-SALE ticket now at the lowest price.🔥",
+        "example_id": "2026-07-11_DaqbSJxs0Ey"
+      },
+      {
+        "caption": "Fresh chiar și în cele mai fierbinți momente de pe plajă. @oldspice_ro a adus vibe-ul perfect de vară direct la #BeachPlease 💚",
+        "example_id": "2026-07-11_Daqcd_wsC_9"
+      },
+      {
+        "caption": "We missed you, @inna 👑",
+        "example_id": "2026-07-11_Daqcj6XM_cL"
+      },
+      {
+        "caption": "Va multumim ca sunteti alaturi de noi! 💚",
+        "example_id": "2026-07-11_Daqem1Gs0hN"
+      },
+      {
+        "caption": "Schyeah ❤️‍🔥",
+        "example_id": "2026-07-11_DaqhUPyxsLK"
+      },
+      {
+        "caption": "Welcome back to #beachplease, @b.u.g.mafia ⚡️⚡️⚡️",
+        "example_id": "2026-07-11_DaqnGoeMVG-"
+      },
+      {
+        "caption": "Ești fan, fr? Neneapărat să fii în primul rând. ​\nPoți să vii la Meet & Greet cu @nusuntian & @aztegramu La cornerul @tuborgsound. Duminică. De la 19.30.Be there! 🙌​\n#Tuborg #Neneapărat #TuborgDăTonul #ConsumăResponsabil",
+        "example_id": "2026-07-11_Daqol0lMoX3"
+      },
+      {
+        "caption": "IAN & AZTECA prima oara live dupa 5 ani la #BeachPlease ❤️‍🔥",
+        "example_id": "2026-07-11_DaqP-MHMaZ0"
+      },
+      {
+        "caption": "@oscarfaceit 🌪️",
+        "example_id": "2026-07-11_Daqp9I7MCCz"
+      },
+      {
+        "caption": "SKI MASK at Beach, Please! 💙",
+        "example_id": "2026-07-11_DaqQLCZsj2s"
+      },
+      {
+        "caption": "We loved youuu, PLUTO 🤍 @future",
+        "example_id": "2026-07-12_Daq-BPJsMLl"
+      },
+      {
+        "caption": "Fresh out the bed, count up the over 100.000 people in the crowd 🚀🚀🚀",
+        "example_id": "2026-07-12_Daq0tMas8EC"
+      },
+      {
+        "caption": "The more you wait, the more you enjoy it when it happens ❤️‍🔥",
+        "example_id": "2026-07-12_Daq0UfCMAHX"
+      },
+      {
+        "caption": "🕊️",
+        "example_id": "2026-07-12_Daq4mqNs8Y1"
+      },
+      {
+        "caption": "We’re having the time of our lives at #BeachPlease ❤️‍🔥",
+        "example_id": "2026-07-12_Daq5BRBMCOr"
+      },
+      {
+        "caption": "Welcome to #BeachPlease 💙",
+        "example_id": "2026-07-12_Daq6nnoML1c"
+      },
+      {
+        "caption": "Have you ever felt this vibe before? 🔥🔥🔥",
+        "example_id": "2026-07-12_Daq8XNPMviV"
+      },
+      {
+        "caption": "Cine e cu noi si @b.u.g.mafia la #BeachPlease ❤️‍🔥",
+        "example_id": "2026-07-12_DaqsPpuMqkT"
+      },
+      {
+        "caption": "It’s HUNCHO ⚡️⚡️⚡️",
+        "example_id": "2026-07-12_DaquwW5stBA"
+      },
+      {
+        "caption": "Our crowd is bad and boujee 🔥",
+        "example_id": "2026-07-12_Daqw_4dMTLY"
+      },
+      {
+        "caption": "The @oscarfaceit effect ❤️‍🔥",
+        "example_id": "2026-07-12_DaqxK1EMKcB"
+      },
+      {
+        "caption": "Vă mulțumim pentru energia voastră! Distracția continuă însă, mâine dimineață, sunați-vă părinții și spuneți-le că sunteți bine ❤️",
+        "example_id": "2026-07-12_DaqzuSuMF-A"
+      },
+      {
+        "caption": "It really was like that 💜",
+        "example_id": "2026-07-12_DaraoG3sv8G"
+      },
+      {
+        "caption": "CHE, welcome to #BeachPlease ❤️ @praiseche",
+        "example_id": "2026-07-12_DarDeq0suJ-"
+      },
+      {
+        "caption": "Show-ul ăsta a fost unic 🖤",
+        "example_id": "2026-07-12_DareC7Nouth"
+      },
+      {
+        "caption": "Respectați-vă și iubiți-vă familia și bucurați-vă de cât mai mult timp petrecut alături de ei. Luni, mergeți acasă și povestiți-le cum a fost ediția aniversară #BeachPlease pentru voi ❤️",
+        "example_id": "2026-07-12_DarFjles8xZ"
+      },
+      {
+        "caption": "We’ve got everyone calling 📞 after @sheckwes 🖤",
+        "example_id": "2026-07-12_DarLHUUMsO7"
+      },
+      {
+        "caption": "@future was SENSATIONAL.",
+        "example_id": "2026-07-12_DarQqjJsGKl"
+      },
+      {
+        "caption": "@rava.rva 🫶🏻",
+        "example_id": "2026-07-12_DarWcyAMA27"
+      },
+      {
+        "caption": "Some things are better when you wait for them a little… 🖤",
+        "example_id": "2026-07-12_DarwVfeI-n5"
+      },
+      {
+        "caption": "Yesterday was yesterday, it’s what you do today that matters most ❤️",
+        "example_id": "2026-07-12_Das5R_FsSgO"
+      },
+      {
+        "caption": "Gotta represent ❤️‍🔥And we did!",
+        "example_id": "2026-07-12_DasCcgWM6tl"
+      },
+      {
+        "caption": "Always amazing to have YEAT back home ❤️‍🔥",
+        "example_id": "2026-07-12_DascyP8sWjc"
+      },
+      {
+        "caption": "Mulțumim, #BeachPlease ❤️‍🔥 Sunteți cel mai tare crowd din lume!",
+        "example_id": "2026-07-12_DasEHpPM9IG"
+      },
+      {
+        "caption": "Peste 30.000 de străini se distrează weekendul acesta la #BeachPlease ❤️‍🔥 Suntem mândri, mulțumim! ⚡️\n🎥: @stirileprotvro",
+        "example_id": "2026-07-12_DasFEseMA_y"
+      },
+      {
+        "caption": "Lidl la Beach, Please! ❤️",
+        "example_id": "2026-07-12_DasKo3fso3q"
+      },
+      {
+        "caption": "Still thinking about @idkxsh’s performance ❤️‍🔥",
+        "example_id": "2026-07-12_Dasn0_5MK2Z"
+      },
+      {
+        "caption": "Vibe-ul de la Beach, Please! se simte cel mai bine când ești conectat la maxim. ‼️ Trăim fiecare secundă pe full energy în cea mai rapidă rețea, alături de @orangeromania",
+        "example_id": "2026-07-12_DasrKW2M7b8"
+      },
+      {
+        "caption": "Vă mulțumim pentru energia voastră! 🕊️",
+        "example_id": "2026-07-12_DasxV3CM7Pk"
+      },
+      {
+        "caption": "@nouaunspe, te așteptăm și la răsărit, că ne-a plăcut apusul 🌟",
+        "example_id": "2026-07-12_DatB2lXscGM"
+      },
+      {
+        "caption": "What a stage presence ⚡️⚡️ @sofaygo",
+        "example_id": "2026-07-12_DatELmjMnwx"
+      },
+      {
+        "caption": "Meet & Great cu @nusuntian si @aztegramu la Tuborg 😱",
+        "example_id": "2026-07-12_DatOueFMfM1"
+      }
+    ],
+    "caption_stats": {
+      "count": 150,
+      "mean_chars": 55.97,
+      "mean_words": 8.13,
+      "median_words": 6.0,
+      "multiline": 6,
+      "questions": 10,
+      "with_mentions": 62,
+      "hashtag_frequency": {
+        "#beachplease": 51,
+        "#saxobeat": 1,
+        "#tuborg": 1,
+        "#neneapărat": 1,
+        "#tuborgdătonul": 1,
+        "#consumăresponsabil": 1
+      }
+    }
+  }
+}

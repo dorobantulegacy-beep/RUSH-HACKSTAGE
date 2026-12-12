@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 240" width="640" height="240" fill="none">
+  <defs>
+    <linearGradient id="rushPuls" x1="18%" y1="0%" x2="84%" y2="0%">
+      <stop offset="0%" stop-color="#07C2C8"/>
+      <stop offset="22%" stop-color="#7BC68B"/>
+      <stop offset="44%" stop-color="#E9C952"/>
+      <stop offset="66%" stop-color="#FB952B"/>
+      <stop offset="84%" stop-color="#FF6225"/>
+      <stop offset="100%" stop-color="#FF3D34"/>
+    </linearGradient>
+  </defs>
+  <text x="316" y="138" text-anchor="middle" fill="#0B0B0C" font-family="'SF Pro Display', 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="124" font-weight="800" letter-spacing="-6.2">rush</text>
+  <path d="M 116 188 L 414 188 L 424 196 L 444 152 L 464 198 L 474 188 L 526 188" stroke="url(#rushPuls)" stroke-width="7.2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

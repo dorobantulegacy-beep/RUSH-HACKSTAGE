@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630" fill="none">
+  <defs>
+    <linearGradient id="ogPuls" x1="15%" y1="0%" x2="85%" y2="0%">
+      <stop offset="0%" stop-color="#07C2C8"/>
+      <stop offset="22%" stop-color="#7BC68B"/>
+      <stop offset="44%" stop-color="#E9C952"/>
+      <stop offset="66%" stop-color="#FB952B"/>
+      <stop offset="84%" stop-color="#FF6225"/>
+      <stop offset="100%" stop-color="#FF3D34"/>
+    </linearGradient>
+    <radialGradient id="glowTeal" cx="18%" cy="18%" r="55%">
+      <stop offset="0%" stop-color="#00858C" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#0B0B0C" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glowRed" cx="84%" cy="82%" r="55%">
+      <stop offset="0%" stop-color="#FF3D34" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#0B0B0C" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="#0B0B0C"/>
+  <rect width="1200" height="630" fill="url(#glowTeal)"/>
+  <rect width="1200" height="630" fill="url(#glowRed)"/>
+  <rect x="28" y="28" width="1144" height="574" rx="32" stroke="#F2F1EC" stroke-opacity="0.08" stroke-width="2"/>
+  <text x="600" y="322" text-anchor="middle" fill="#F2F1EC" font-family="'SF Pro Display', 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="206" font-weight="800" letter-spacing="-10.5">rush</text>
+  <path d="M 268 408 L 762 408 L 778 422 L 810 348 L 842 426 L 858 408 L 932 408" stroke="url(#ogPuls)" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="600" y="492" text-anchor="middle" fill="#8A8A93" font-family="'SF Pro Display', 'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif" font-size="26" font-weight="500" letter-spacing="4">DE PE SCENĂ PE SOCIAL · ÎN SECUNDE</text>
+</svg>

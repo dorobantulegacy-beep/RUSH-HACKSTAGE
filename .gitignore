@@ -1,0 +1,16 @@
+.agent-memory/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# RUSH runtime data (plan: storage nu intră în Git)
+backend/rush.db
+backend/rush.db-wal
+backend/rush.db-shm
+backend/storage/
+backend/backups/
+
+# Secrete locale
+.env
+backend/.env
+backend/.rush_auth_secret

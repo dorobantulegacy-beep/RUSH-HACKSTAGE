@@ -1,0 +1,77 @@
+{
+  "source": "sheck-wes-beach-please-2026.mp4",
+  "clips": [
+    {
+      "rank": 1,
+      "file": "01-artist-crowd.mp4",
+      "start_sec": 774.5,
+      "end_sec": 791.0,
+      "trigger_sec": 776.7,
+      "drop_sec": null,
+      "moment_type": "artist_crowd",
+      "reason": "Sheck Wes addresses the crowd, then pauses for a shouted reply that rises above the usual crowd level in this livestream.",
+      "crowd": "above_average",
+      "ending_cue": "The artist asks a short confirmation question to the crowd which concludes around 2.5 seconds, right before the camera cuts to a side-angle view and he speaks into the mic again at 4.7 seconds.",
+      "shown_caption": "hype",
+      "captions": {
+        "funny": {
+          "on_screen": [
+            "QUICK QUESTION",
+            "LOUD ANSWER"
+          ],
+          "post_description": "One question from the stage and the crowd answered at full volume. #BeachPlease #SheckWes"
+        },
+        "emotional": {
+          "on_screen": [
+            "WHEN THE CROWD",
+            "ANSWERS BACK"
+          ],
+          "post_description": "The stage paused and the crowd filled the space. That’s the sound that stays with you. #BeachPlease #LiveMusic"
+        },
+        "hype": {
+          "on_screen": [
+            "HE ASKED",
+            "THEY ROARED"
+          ],
+          "post_description": "Sheck Wes calls out to the crowd and they fire right back. #BeachPlease #SheckWes"
+        }
+      }
+    },
+    {
+      "rank": 2,
+      "file": "02-drop.mp4",
+      "start_sec": 991.5,
+      "end_sec": 1007.5,
+      "trigger_sec": 994.0,
+      "drop_sec": 994.0,
+      "moment_type": "drop",
+      "reason": "A vocal countdown lands on a bass drop with a hit of stage smoke and lights. The pit starts jumping and the crowd rises above the livestream baseline.",
+      "crowd": "above_average",
+      "ending_cue": "The vocal phrase lands crisply on the downbeat around 2.9-3.0 seconds followed by a natural rhythmic pause before the next vocal delivery, making 3.00 an ideal edit point.",
+      "shown_caption": "hype",
+      "captions": {
+        "funny": {
+          "on_screen": [
+            "THE COUNTDOWN",
+            "HAD ONE JOB"
+          ],
+          "post_description": "Apparently the countdown counts as a safety briefing in the pit. #BeachPlease #MoshPit"
+        },
+        "emotional": {
+          "on_screen": [
+            "ONE BEAT",
+            "THE CROWD MOVES"
+          ],
+          "post_description": "For a beat, the crowd moves together under the smoke and lights. #BeachPlease #LiveMusic"
+        },
+        "hype": {
+          "on_screen": [
+            "THE BASS DROPS",
+            "THE PIT GOES OFF"
+          ],
+          "post_description": "The countdown hits the drop and the pit erupts under a blast of smoke. #BeachPlease #SheckWes #MoshPit"
+        }
+      }
+    }
+  ]
+}

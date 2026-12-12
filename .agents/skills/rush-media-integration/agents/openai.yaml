@@ -1,0 +1,4 @@
+interface:
+  display_name: "RUSH · Integrare media"
+  short_description: "Handoff backend și preflight laptop"
+  default_prompt: "Folosește $rush-media-integration și verifică dependențele și interfețele pentru H3."

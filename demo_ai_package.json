@@ -1,0 +1,110 @@
+{
+  "moment_id": "moment_demo_01",
+  "artist_name": "Headliner Mainstage",
+  "stage_name": "Mainstage",
+  "carousel": {
+    "cover_headline": "MAINSTAGE ON FIRE",
+    "selected_photos": [
+      {
+        "file_id": "foto_01_hero.jpg",
+        "order": 1,
+        "score": 96,
+        "role": "cover",
+        "crop_focus": "top",
+        "reason": "Dry-run: cadru validat local fără apel Gemini"
+      },
+      {
+        "file_id": "foto_02_crowd.jpg",
+        "order": 2,
+        "score": 92,
+        "role": "artist",
+        "crop_focus": "center",
+        "reason": "Dry-run: cadru validat local fără apel Gemini"
+      },
+      {
+        "file_id": "foto_03_closeup.jpg",
+        "order": 3,
+        "score": 88,
+        "role": "artist",
+        "crop_focus": "top",
+        "reason": "Dry-run: cadru validat local fără apel Gemini"
+      },
+      {
+        "file_id": "foto_04_pyro_wide.jpg",
+        "order": 4,
+        "score": 84,
+        "role": "artist",
+        "crop_focus": "center",
+        "reason": "Dry-run: cadru validat local fără apel Gemini"
+      },
+      {
+        "file_id": "foto_05_artist_detail.jpg",
+        "order": 5,
+        "score": 80,
+        "role": "artist",
+        "crop_focus": "top",
+        "reason": "Dry-run: cadru validat local fără apel Gemini"
+      },
+      {
+        "file_id": "foto_06_final_lights.jpg",
+        "order": 6,
+        "score": 76,
+        "role": "artist",
+        "crop_focus": "center",
+        "reason": "Dry-run: cadru validat local fără apel Gemini"
+      }
+    ],
+    "rejected_photos": [
+      {
+        "file_id": "foto_07_blur_backup.jpg",
+        "score": 55,
+        "reason": "Cadru de rezervă disponibil pentru swap"
+      }
+    ]
+  },
+  "reel_edl": {
+    "target_duration_sec": 17,
+    "segments": [
+      {
+        "source": "livestream",
+        "file_id": "live_01_mainstage.mp4",
+        "start_sec": 0.0,
+        "end_sec": 4.0,
+        "reason": "Dry-run: segment validat local"
+      },
+      {
+        "source": "videographer",
+        "file_id": "vert_01_pit.mp4",
+        "start_sec": 0.0,
+        "end_sec": 4.0,
+        "reason": "Dry-run: segment validat local"
+      },
+      {
+        "source": "livestream",
+        "file_id": "live_01_mainstage.mp4",
+        "start_sec": 12.0,
+        "end_sec": 16.5,
+        "reason": "Segment generat automat (fallback sigur FFmpeg)"
+      },
+      {
+        "source": "videographer",
+        "file_id": "vert_01_pit.mp4",
+        "start_sec": 14.0,
+        "end_sec": 18.5,
+        "reason": "Segment generat automat (fallback sigur FFmpeg)"
+      }
+    ]
+  },
+  "copy": {
+    "caption": "Headliner Mainstage pe Mainstage la BEACH, PLEASE!.",
+    "hashtags": [
+      "#BeachPlease",
+      "#Mainstage",
+      "#Costinesti"
+    ],
+    "variants": [
+      "Energie maximă pe Mainstage la Headliner Mainstage!",
+      "Headliner Mainstage × Mainstage."
+    ]
+  }
+}

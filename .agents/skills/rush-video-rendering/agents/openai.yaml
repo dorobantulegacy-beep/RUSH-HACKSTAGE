@@ -1,0 +1,4 @@
+interface:
+  display_name: "RUSH · Randare Reel"
+  short_description: "Montaj FFmpeg din EDL și originale HD"
+  default_prompt: "Folosește $rush-video-rendering și construiește prima randare Reel din EDL-ul confirmat."

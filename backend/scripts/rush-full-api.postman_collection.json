@@ -1,0 +1,244 @@
+{
+  "info": {
+    "name": "RUSH — Full API (19 endpoints + Health)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Colecția completă RUSH (Omul 3 · HACKSTAGE): Health + rutele 1–19. Rulează în ordine; variabilele festival_id, moment_id, file_id, post_id, channel_id, last_message_id se populează automat."
+  },
+  "variable": [
+    { "key": "base", "value": "http://localhost:8000" },
+    { "key": "festival_id", "value": "beach-please" },
+    { "key": "festival_token", "value": "" },
+    { "key": "created_festival_id", "value": "" },
+    { "key": "moment_id", "value": "" },
+    { "key": "file_id", "value": "" },
+    { "key": "post_id", "value": "" },
+    { "key": "channel_id", "value": "ch_beach-please_general" },
+    { "key": "last_message_id", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "00. Health",
+      "item": [
+        {
+          "name": "GET /api/health",
+          "event": [{ "listen": "test", "script": { "exec": ["pm.test('200 OK', () => pm.response.to.have.status(200));", "pm.test('db ok', () => pm.expect(pm.response.json().db).to.eql('ok'));"] } }],
+          "request": { "method": "GET", "url": "{{base}}/api/health" }
+        }
+      ]
+    },
+    {
+      "name": "01–05. Festivals & Brand DNA",
+      "item": [
+        {
+          "name": "01. GET /api/festivals",
+          "event": [{ "listen": "test", "script": { "exec": ["pm.test('200 OK', () => pm.response.to.have.status(200));", "pm.test('has festivals', () => pm.expect(pm.response.json().festivals.length).to.be.above(0));"] } }],
+          "request": { "method": "GET", "url": "{{base}}/api/festivals" }
+        },
+        {
+          "name": "02. POST /api/festivals",
+          "event": [{ "listen": "test", "script": { "exec": ["pm.test('201 Created', () => pm.response.to.have.status(201));", "pm.collectionVariables.set('created_festival_id', pm.response.json().festival.festival_id);"] } }],
+          "request": {
+            "method": "POST",
+            "url": "{{base}}/api/festivals",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"HACKSTAGE Demo Fest\",\n  \"edition\": \"2026\",\n  \"location\": \"București\",\n  \"primary_color\": \"#00E5FF\",\n  \"mandatory_hashtags\": [\"#RUSH\", \"#HACKSTAGE\"]\n}" }
+          }
+        },
+        {
+          "name": "03. PUT /api/festivals/{id}/brand",
+          "event": [{ "listen": "test", "script": { "exec": ["pm.test('200 OK', () => pm.response.to.have.status(200));"] } }],
+          "request": {
+            "method": "PUT",
+            "url": "{{base}}/api/festivals/{{festival_id}}/brand",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"primary_color\": \"#00E5FF\",\n  \"visual_preset\": \"Stage Contrast\",\n  \"tone_of_voice\": \"Hype, energic, scurt\",\n  \"mandatory_hashtags\": [\"#BeachPlease\", \"#Costinesti\"]\n}" }
+          }
+        },
+        {
+          "name": "04. POST /api/festivals/{id}/logo",
+          "request": {
+            "method": "POST",
+            "url": "{{base}}/api/festivals/{{festival_id}}/logo",
+            "body": { "mode": "formdata", "formdata": [{ "key": "file", "type": "file", "src": "", "description": "Selectează PNG/SVG/JPG/WEBP (max 5 MB)" }] }
+          }
+        },
+        {
+          "name": "05. POST /api/festivals/{id}/brand/analyze (O2)",
+          "request": {
+            "method": "POST",
+            "url": "{{base}}/api/festivals/{{festival_id}}/brand/analyze",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "files", "type": "file", "src": "", "description": "Selectează 2–5 imagini de referință JPG/PNG/WEBP (max 15 MB/fișier)" }
+              ]
+            },
+            "description": "Analizează 2–5 imagini de referință cu ai_engine.brand_analyzer (Gemini Vision) și salvează ai_style_notes + visual_preset."
+          }
+        },
+        {
+          "name": "05b. POST /api/festivals/{id}/join (I1 Auth)",
+          "event": [{ "listen": "test", "script": { "exec": ["if (pm.response.code === 200) pm.collectionVariables.set('festival_token', pm.response.json().token);"] } }],
+          "request": {
+            "method": "POST",
+            "url": "{{base}}/api/festivals/{{festival_id}}/join",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"password\": \"\",\n  \"display_name\": \"Andrei (Foto)\",\n  \"role\": \"member\"\n}" },
+            "description": "Autentificare membru în festival (parolă necesară doar dacă festivalul are has_password=true). Tokenul rezultat se trimite în Authorization: Bearer sau X-Festival-Token."
+          }
+        },
+        {
+          "name": "05c. POST /api/festivals/{id}/unlock (alias /join)",
+          "event": [{ "listen": "test", "script": { "exec": ["if (pm.response.code === 200) pm.collectionVariables.set('festival_token', pm.response.json().token);"] } }],
+          "request": {
+            "method": "POST",
+            "url": "{{base}}/api/festivals/{{festival_id}}/unlock",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"password\": \"\",\n  \"display_name\": \"Mara (Social)\"\n}" },
+            "description": "Alias pentru /join (compatibil frontend)."
+          }
+        }
+      ]
+    },
+    {
+      "name": "06–12. Moments, Upload & Pipeline",
+      "item": [
+        {
+          "name": "06. POST /api/moments",
+          "event": [{ "listen": "test", "script": { "exec": ["pm.test('201 Created', () => pm.response.to.have.status(201));", "pm.collectionVariables.set('moment_id', pm.response.json().moment_id);"] } }],
+          "request": {
+            "method": "POST",
+            "url": "{{base}}/api/moments",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"festival_id\": \"{{festival_id}}\",\n  \"artist_name\": \"Subcarpați\",\n  \"stage_name\": \"Mainstage\"\n}" }
+          }
+        },
+        {
+          "name": "07. POST /api/moments/{id}/assets",
+          "event": [{ "listen": "test", "script": { "exec": ["if (pm.response.code === 201) {", "  const assets = pm.response.json().assets || [];", "  if (assets.length) pm.collectionVariables.set('file_id', assets[0].file_id);", "}"] } }],
+          "request": {
+            "method": "POST",
+            "url": "{{base}}/api/moments/{{moment_id}}/assets",
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                { "key": "files", "type": "file", "src": "", "description": "Selectează poze/clipuri (max 200 MB/fișier)" },
+                { "key": "source", "value": "desktop", "type": "text" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "08. DELETE /api/moments/{id}/assets/{file_id}",
+          "request": { "method": "DELETE", "url": "{{base}}/api/moments/{{moment_id}}/assets/{{file_id}}" }
+        },
+        {
+          "name": "09. POST /api/moments/{id}/process",
+          "event": [{ "listen": "test", "script": { "exec": ["pm.test('202 Accepted', () => pm.response.to.have.status(202));"] } }],
+          "request": { "method": "POST", "url": "{{base}}/api/moments/{{moment_id}}/process" }
+        },
+        {
+          "name": "10. GET /api/moments/{id}/status",
+          "event": [{ "listen": "test", "script": { "exec": ["pm.test('200 OK', () => pm.response.to.have.status(200));"] } }],
+          "request": { "method": "GET", "url": "{{base}}/api/moments/{{moment_id}}/status" }
+        },
+        {
+          "name": "11. POST /api/moments/{id}/regenerate-copy (O2)",
+          "request": {
+            "method": "POST",
+            "url": "{{base}}/api/moments/{{moment_id}}/regenerate-copy",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"instruction\": \"mai scurt și mai hype\"\n}" },
+            "description": "Regenerează cover_headline, caption, hashtags și variants prin ai_engine.copywriter (necesită GEMINI_API_KEY și un ai_package existent)."
+          }
+        },
+        {
+          "name": "12. POST /api/moments/{id}/rerender-carousel",
+          "request": {
+            "method": "POST",
+            "url": "{{base}}/api/moments/{{moment_id}}/rerender-carousel",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"selected_photo_ids\": [\"{{file_id}}\", \"asset_02\", \"asset_03\", \"asset_04\"],\n  \"cover_headline\": \"MAINSTAGE ON FIRE\",\n  \"crop_overrides\": { \"{{file_id}}\": \"top\" }\n}" },
+            "description": "Re-randează caruselul (4–6 file_id-uri foto unice din moment) + reface ZIP-ul cu media_engine.photo_renderer."
+          }
+        }
+      ]
+    },
+    {
+      "name": "13–16. For You Feed",
+      "item": [
+        {
+          "name": "14. POST /api/feed (necesită moment status='ready', I8)",
+          "event": [{ "listen": "test", "script": { "exec": ["pm.test('201 Created', () => pm.response.to.have.status(201));", "pm.collectionVariables.set('post_id', pm.response.json().post.post_id);"] } }],
+          "request": {
+            "method": "POST",
+            "url": "{{base}}/api/feed",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "X-Festival-Token", "value": "{{festival_token}}" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"moment_id\": \"{{moment_id}}\",\n  \"format\": \"reel\",\n  \"media_url\": \"/storage/rendered/{{moment_id}}/reel_final.mp4\",\n  \"headline\": \"MAINSTAGE ON FIRE\",\n  \"caption\": \"Pachet randat și aprobat în 27.4s cu RUSH.\",\n  \"hashtags\": [\"#BeachPlease\", \"#RUSH\"],\n  \"turnaround_sec\": 27.4\n}" }
+          }
+        },
+        {
+          "name": "13. GET /api/feed (filtred + fastest)",
+          "event": [{ "listen": "test", "script": { "exec": ["pm.test('200 OK', () => pm.response.to.have.status(200));", "pm.test('has posts & leaderboard', () => { const j = pm.response.json(); pm.expect(j).to.have.property('posts'); pm.expect(j).to.have.property('leaderboard'); });"] } }],
+          "request": { "method": "GET", "url": "{{base}}/api/feed?festival_id={{festival_id}}&sort=fastest&limit=20&offset=0" }
+        },
+        {
+          "name": "15. POST /api/feed/{post_id}/like",
+          "event": [{ "listen": "test", "script": { "exec": ["pm.test('200 OK', () => pm.response.to.have.status(200));", "pm.test('likes >= 1', () => pm.expect(pm.response.json().likes).to.be.above(0));"] } }],
+          "request": { "method": "POST", "url": "{{base}}/api/feed/{{post_id}}/like" }
+        },
+        {
+          "name": "16. POST /api/feed/{post_id}/comments",
+          "event": [{ "listen": "test", "script": { "exec": ["pm.test('201 Created', () => pm.response.to.have.status(201));"] } }],
+          "request": {
+            "method": "POST",
+            "url": "{{base}}/api/feed/{{post_id}}/comments",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"author\": \"Omul 1\",\n  \"festival_tag\": \"BEACH, PLEASE!\",\n  \"text\": \"Superb montaj, gata de story!\"\n}" }
+          }
+        }
+      ]
+    },
+    {
+      "name": "17–19. Chat",
+      "item": [
+        {
+          "name": "17a. GET /api/chat/channels (festival)",
+          "event": [{ "listen": "test", "script": { "exec": ["pm.test('200 OK', () => pm.response.to.have.status(200));", "const ch = pm.response.json().channels;", "if (ch && ch.length) pm.collectionVariables.set('channel_id', ch[0].channel_id);"] } }],
+          "request": { "method": "GET", "url": "{{base}}/api/chat/channels?scope=festival&festival_id={{festival_id}}", "header": [{ "key": "X-Festival-Token", "value": "{{festival_token}}" }] }
+        },
+        {
+          "name": "17b. GET /api/chat/channels (inter)",
+          "event": [{ "listen": "test", "script": { "exec": ["pm.test('200 OK', () => pm.response.to.have.status(200));"] } }],
+          "request": { "method": "GET", "url": "{{base}}/api/chat/channels?scope=inter" }
+        },
+        {
+          "name": "19. POST /api/chat/channels/{id}/messages",
+          "event": [{ "listen": "test", "script": { "exec": ["pm.test('201 Created', () => pm.response.to.have.status(201));", "pm.collectionVariables.set('last_message_id', pm.response.json().message.message_id);"] } }],
+          "request": {
+            "method": "POST",
+            "url": "{{base}}/api/chat/channels/{{channel_id}}/messages",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "X-Festival-Token", "value": "{{festival_token}}" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"author\": \"Omul 3\",\n  \"role_or_festival\": \"Backend\",\n  \"accent_color\": \"#00E5FF\",\n  \"text\": \"Backend live pe Mainstage!\"\n}" }
+          }
+        },
+        {
+          "name": "18a. GET /api/chat/channels/{id}/messages",
+          "event": [{ "listen": "test", "script": { "exec": ["pm.test('200 OK', () => pm.response.to.have.status(200));"] } }],
+          "request": { "method": "GET", "url": "{{base}}/api/chat/channels/{{channel_id}}/messages?limit=50", "header": [{ "key": "X-Festival-Token", "value": "{{festival_token}}" }] }
+        },
+        {
+          "name": "18b. GET /api/chat/channels/{id}/messages (incremental polling)",
+          "event": [{ "listen": "test", "script": { "exec": ["pm.test('200 OK', () => pm.response.to.have.status(200));"] } }],
+          "request": { "method": "GET", "url": "{{base}}/api/chat/channels/{{channel_id}}/messages?after_id={{last_message_id}}", "header": [{ "key": "X-Festival-Token", "value": "{{festival_token}}" }] }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" width="1200" height="120" fill="none">
+  <defs>
+    <linearGradient id="rushDividerPuls" x1="2%" y1="0%" x2="98%" y2="0%">
+      <stop offset="0%" stop-color="#07C2C8"/>
+      <stop offset="22%" stop-color="#7BC68B"/>
+      <stop offset="44%" stop-color="#E9C952"/>
+      <stop offset="66%" stop-color="#FB952B"/>
+      <stop offset="84%" stop-color="#FF6225"/>
+      <stop offset="100%" stop-color="#FF3D34"/>
+    </linearGradient>
+  </defs>
+  <path d="M 24 84 L 840 84 L 860 100 L 902 18 L 944 106 L 966 84 L 1176 84" stroke="url(#rushDividerPuls)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

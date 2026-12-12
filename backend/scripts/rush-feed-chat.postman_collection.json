@@ -1,0 +1,32 @@
+{
+  "info": {
+    "name": "RUSH — For You + Chat (13–19)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Rulează în ordine. Pentru festivaluri cu parolă (I1), rulează întâi POST /unlock (setează festival_token). Pentru POST /api/feed (I8), moment_id trebuie să aibă status='ready'."
+  },
+  "variable": [
+    { "key": "base", "value": "http://localhost:8000" },
+    { "key": "festival_id", "value": "beach-please" },
+    { "key": "festival_token", "value": "" },
+    { "key": "moment_id", "value": "" },
+    { "key": "post_id", "value": "" },
+    { "key": "channel_id", "value": "ch_beach-please_general" }
+  ],
+  "item": [
+    { "name": "05c (prereq I1) POST unlock", "event": [{ "listen": "test", "script": { "exec": ["if (pm.response.code === 200) pm.collectionVariables.set('festival_token', pm.response.json().token);"] } }],
+      "request": { "method": "POST", "url": "{{base}}/api/festivals/{{festival_id}}/unlock", "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\"password\":\"\",\"display_name\":\"Demo Member\"}" } } },
+    { "name": "14 POST feed (necesită moment status='ready', I8)", "event": [{ "listen": "test", "script": { "exec": ["if (pm.response.code === 201) pm.collectionVariables.set('post_id', pm.response.json().post.post_id);"] } }],
+      "request": { "method": "POST", "url": "{{base}}/api/feed", "header": [{ "key": "Content-Type", "value": "application/json" }, { "key": "X-Festival-Token", "value": "{{festival_token}}" }],
+        "body": { "mode": "raw", "raw": "{\"moment_id\":\"{{moment_id}}\",\"format\":\"reel\",\"media_url\":\"/storage/rendered/{{moment_id}}/reel_final.mp4\",\"headline\":\"Demo\",\"caption\":\"Gata în 27s\",\"hashtags\":[\"#RUSH\"],\"turnaround_sec\":27.4}" } } },
+    { "name": "13 GET feed", "request": { "method": "GET", "url": "{{base}}/api/feed?festival_id={{festival_id}}&sort=fastest&limit=20" } },
+    { "name": "15 POST like", "request": { "method": "POST", "url": "{{base}}/api/feed/{{post_id}}/like" } },
+    { "name": "16 POST comment", "request": { "method": "POST", "url": "{{base}}/api/feed/{{post_id}}/comments", "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\"author\":\"Omul 1\",\"festival_tag\":\"BEACH, PLEASE!\",\"text\":\"Superb!\"}" } } },
+    { "name": "17 GET channels (festival)", "request": { "method": "GET", "url": "{{base}}/api/chat/channels?scope=festival&festival_id={{festival_id}}", "header": [{ "key": "X-Festival-Token", "value": "{{festival_token}}" }] } },
+    { "name": "17 GET channels (inter)", "request": { "method": "GET", "url": "{{base}}/api/chat/channels?scope=inter" } },
+    { "name": "19 POST message", "request": { "method": "POST", "url": "{{base}}/api/chat/channels/{{channel_id}}/messages", "header": [{ "key": "Content-Type", "value": "application/json" }, { "key": "X-Festival-Token", "value": "{{festival_token}}" }],
+        "body": { "mode": "raw", "raw": "{\"author\":\"Omul 3\",\"role_or_festival\":\"Backend\",\"accent_color\":\"#00E5FF\",\"text\":\"Salut!\"}" } } },
+    { "name": "18 GET messages", "request": { "method": "GET", "url": "{{base}}/api/chat/channels/{{channel_id}}/messages?limit=50", "header": [{ "key": "X-Festival-Token", "value": "{{festival_token}}" }] } }
+  ]
+}

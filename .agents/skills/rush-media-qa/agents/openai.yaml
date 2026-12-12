@@ -1,0 +1,4 @@
+interface:
+  display_name: "RUSH · Verificare media"
+  short_description: "Regresii, verificare vizuală și browser"
+  default_prompt: "Folosește $rush-media-qa și verifică Reelul, caruselul și ZIP-ul pe setul demo."

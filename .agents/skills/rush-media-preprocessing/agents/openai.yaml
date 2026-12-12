@@ -1,0 +1,4 @@
+interface:
+  display_name: "RUSH · Preprocesare media"
+  short_description: "Thumbnail-uri, proxy-uri și metadata"
+  default_prompt: "Folosește $rush-media-preprocessing și pregătește miniaturi și proxy-uri pentru setul demo."
