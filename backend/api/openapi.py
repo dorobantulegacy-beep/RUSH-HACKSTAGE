@@ -91,6 +91,10 @@ OPERATIONS = {
         "Schimbă stilul de caption al unui clip din livestream",
         "Re-randează rapid clipul selectat cu textul on-screen din stilul ales (hype, funny sau emotional).",
     ),
+    ("/api/moments/{moment_id}/youtube-ingest", "post"): (
+        "Importă livestream sau video din link YouTube",
+        "Validează strict link-ul YouTube (anti-SSRF), capturează un segment MP4 din livestream sau VOD și îl adaugă în moment cu source='livestream'.",
+    ),
     ("/api/feed", "get"): (
         "Listează feed-ul For You",
         "Filtrează după festival_id și format; sortează după recent, fastest sau liked; include comments_count.",
@@ -187,6 +191,11 @@ REQUEST_EXAMPLES = {
     },
     ("/api/moments/{moment_id}/livestream-clips/{rank}/style", "post"): {
         "style": "funny",
+    },
+    ("/api/moments/{moment_id}/youtube-ingest", "post"): {
+        "url": "https://www.youtube.com/live/dQw4w9WgXcQ",
+        "clip_duration_sec": 90,
+        "location_label": "Main Stage",
     },
     ("/api/feed/{post_id}/comments", "post"): {
         "author": "Omul 1",
@@ -305,6 +314,22 @@ RESPONSE_EXAMPLES = {
             "clip_url": "/storage/rendered/beach-please/moment_demo/clips_abc123/01-drop-funny.mp4",
         },
         "clips": [],
+    },
+    ("/api/moments/{moment_id}/youtube-ingest", "post"): {
+        "moment_id": "moment_demo",
+        "asset": {
+            "file_id": "asset_yt_01",
+            "source": "livestream",
+            "media_type": "video",
+            "original_path": "/storage/raw/beach-please/moment_demo/asset_yt_01.mp4",
+            "thumb_path": "/storage/thumbs/asset_yt_01.jpg",
+            "duration_sec": 90.0,
+        },
+        "youtube": {
+            "title": "BEACH, PLEASE! Mainstage Live",
+            "uploader": "Beach, Please!",
+            "is_live": True,
+        },
     },
     ("/api/festivals/{festival_id}/brand/analyze", "post"): {
         "festival_id": "beach-please",

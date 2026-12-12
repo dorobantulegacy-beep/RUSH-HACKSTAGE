@@ -58,6 +58,15 @@ interface UploadHubProps {
   assets: IngestAsset[];
   uploadProgress: number | null;
   onUploadFiles: (files: File[], meta?: UploadMetadataInput) => void;
+  onIngestYoutubeUrl?: (
+    url: string,
+    options?: {
+      clipDurationSec?: number;
+      creatorName?: string;
+      locationLabel?: string;
+    }
+  ) => Promise<boolean>;
+  isImportingYoutube?: boolean;
   onRemoveAsset: (fileId: string) => void;
   onClearAssets: () => void;
   onLoadDemoKit: () => void;
@@ -142,6 +151,8 @@ export function UploadHub({
   assets,
   uploadProgress,
   onUploadFiles,
+  onIngestYoutubeUrl,
+  isImportingYoutube = false,
   onRemoveAsset,
   onClearAssets,
   onLoadDemoKit,
@@ -177,6 +188,20 @@ export function UploadHub({
     userRole === "videographer" ? "videographer" : "photographer"
   );
   const [locationLabel, setLocationLabel] = useState("");
+  const [youtubeUrl, setYoutubeUrl] = useState("");
+  const [youtubeDurationSec, setYoutubeDurationSec] = useState<number>(90);
+
+  const handleSubmitYoutube = async () => {
+    if (!onIngestYoutubeUrl || !youtubeUrl.trim() || isImportingYoutube) return;
+    const ok = await onIngestYoutubeUrl(youtubeUrl.trim(), {
+      clipDurationSec: youtubeDurationSec,
+      creatorName: creatorName.trim() || undefined,
+      locationLabel: locationLabel.trim() || undefined,
+    });
+    if (ok) {
+      setYoutubeUrl("");
+    }
+  };
 
   const fileInputRef = useRef<HTMLInputElement>(null);
 
@@ -578,6 +603,74 @@ export function UploadHub({
                 </button>
               </div>
             </div>
+
+            {/* YouTube Live / Stream URL Import Bar */}
+            {onIngestYoutubeUrl && (
+              <div
+                className={`mt-5 rounded-2xl border p-3 transition-colors ${
+                  preferredMode === "video_only"
+                    ? "border-accent/45 bg-well"
+                    : "border-ink/[0.08] bg-well/80"
+                }`}
+                onClick={(e) => e.stopPropagation()}
+              >
+                <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
+                  <div className="inline-flex shrink-0 items-center gap-1.5 px-1 text-[11.5px] font-semibold text-ink">
+                    <Radio className="h-3.5 w-3.5 text-rose-400" />
+                    <span>YouTube Live</span>
+                  </div>
+                  <input
+                    type="url"
+                    value={youtubeUrl}
+                    onChange={(e) => setYoutubeUrl(e.target.value)}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter") {
+                        e.preventDefault();
+                        void handleSubmitYoutube();
+                      }
+                    }}
+                    disabled={isImportingYoutube}
+                    placeholder="Paste YouTube Live or video URL (youtube.com/live/... or watch?v=...)"
+                    aria-label="YouTube Live or video URL"
+                    className="min-w-0 flex-1 rounded-full border border-ink/[0.09] bg-surface px-3.5 py-1.5 text-[12.5px] text-ink placeholder-ink-2 focus:border-accent/60 focus:outline-none disabled:opacity-50"
+                  />
+                  <div className="flex items-center gap-1.5 shrink-0">
+                    <select
+                      aria-label="YouTube capture window"
+                      value={youtubeDurationSec}
+                      onChange={(e) =>
+                        setYoutubeDurationSec(Number(e.target.value))
+                      }
+                      disabled={isImportingYoutube}
+                      className="rounded-full border border-ink/[0.09] bg-surface px-2.5 py-1.5 text-[11.5px] font-medium text-ink focus:outline-none"
+                    >
+                      <option value={60}>60s clip</option>
+                      <option value={90}>90s clip</option>
+                      <option value={180}>3 min</option>
+                      <option value={300}>5 min</option>
+                    </select>
+                    <button
+                      type="button"
+                      disabled={!youtubeUrl.trim() || isImportingYoutube}
+                      onClick={() => void handleSubmitYoutube()}
+                      className="inline-flex items-center gap-1.5 rounded-full bg-ink px-3.5 py-1.5 text-[12px] font-semibold text-canvas transition-opacity hover:opacity-90 disabled:opacity-35"
+                    >
+                      {isImportingYoutube ? (
+                        <>
+                          <Loader2 className="h-3 w-3 animate-spin" />
+                          <span>Capturing...</span>
+                        </>
+                      ) : (
+                        <>
+                          <Play className="h-3 w-3 fill-current" />
+                          <span>Import Live</span>
+                        </>
+                      )}
+                    </button>
+                  </div>
+                </div>
+              </div>
+            )}
 
             {/* Primary Generate Bar inside Ingest Card */}
             <div

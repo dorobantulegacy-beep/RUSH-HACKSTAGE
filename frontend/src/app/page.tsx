@@ -106,6 +106,7 @@ export default function RushAppPage() {
     Record<string, FestivalMomentSummary[]>
   >({});
   const [uploadProgress, setUploadProgress] = useState<number | null>(null);
+  const [isImportingYoutube, setIsImportingYoutube] = useState(false);
   const [apiErrorBanner, setApiErrorBanner] = useState<string | null>(null);
 
   const [artistName, setArtistName] = useState("Set Finale");
@@ -858,6 +859,51 @@ export default function RushAppPage() {
     }));
   };
 
+  const handleIngestYoutubeUrl = async (
+    url: string,
+    options?: {
+      clipDurationSec?: number;
+      creatorName?: string;
+      locationLabel?: string;
+    }
+  ): Promise<boolean> => {
+    const cleanUrl = url.trim();
+    if (!cleanUrl) return false;
+    if (!isBackendLive) {
+      setApiErrorBanner("Backend offline — reconnect server to import YouTube Live streams.");
+      return false;
+    }
+    setApiErrorBanner(null);
+    setIsImportingYoutube(true);
+    try {
+      const momentId = await ensureMomentId();
+      const resp = await rushApi.ingestYoutubeStream(
+        momentId,
+        {
+          url: cleanUrl,
+          clipDurationSec: options?.clipDurationSec ?? 90,
+          creatorName: options?.creatorName,
+          locationLabel: options?.locationLabel,
+        },
+        activeBrand.festival_id
+      );
+      setAssetsByFestival((prev) => ({
+        ...prev,
+        [activeBrand.festival_id]: [
+          ...(prev[activeBrand.festival_id] ?? []),
+          resp.asset,
+        ],
+      }));
+      refreshFestivalMoments(activeBrand.festival_id, { autoHydrate: false });
+      return true;
+    } catch (err) {
+      showApiError(err, "Could not import YouTube Live stream.");
+      return false;
+    } finally {
+      setIsImportingYoutube(false);
+    }
+  };
+
   const handleAssignAssetLocation = (
     fileId: string,
     lat: number,
@@ -1570,6 +1616,8 @@ export default function RushAppPage() {
             assets={currentAssets}
             uploadProgress={uploadProgress}
             onUploadFiles={handleUploadFiles}
+            onIngestYoutubeUrl={handleIngestYoutubeUrl}
+            isImportingYoutube={isImportingYoutube}
             onRemoveAsset={handleRemoveAsset}
             onClearAssets={handleClearAssets}
             onLoadDemoKit={handleLoadDemoKit}

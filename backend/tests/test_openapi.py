@@ -18,6 +18,7 @@ EXPECTED = {
     "/api/moments/{moment_id}/rerender-carousel": {"post"},
     "/api/moments/{moment_id}/livestream-clips": {"post"},
     "/api/moments/{moment_id}/livestream-clips/{rank}/style": {"post"},
+    "/api/moments/{moment_id}/youtube-ingest": {"post"},
     "/api/ai/status": {"get"},
     "/api/feed": {"get", "post"},
     "/api/feed/{post_id}/like": {"post"},
@@ -45,7 +46,7 @@ def test_openapi_contains_all_19_endpoints(client):
     assert api_paths == set(EXPECTED) | {"/api/health"}
 
     operation_count = sum(len(methods) for methods in EXPECTED.values())
-    assert operation_count == 28
+    assert operation_count == 29
 
 
 def test_openapi_has_examples(client):

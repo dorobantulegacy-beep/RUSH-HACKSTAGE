@@ -27,6 +27,7 @@ from api.common import (
     sanitize_error_detail,
     save_upload,
 )
+from api.youtube_ingest import download_youtube_stream, validate_youtube_url
 from db.connection import db_session, get_db
 from paths import STORAGE_DIR, public_url
 
@@ -787,3 +788,150 @@ async def update_livestream_clip_style(
             rank,
         )
         raise HTTPException(status_code=503, detail=sanitize_error_detail(exc)) from exc
+
+
+class YoutubeIngestRequest(BaseModel):
+    url: str = Field(min_length=10, max_length=500)
+    clip_duration_sec: int = Field(default=90, ge=15, le=600)
+    start_sec: int | None = Field(default=None, ge=0, le=36000)
+    creator_name: str | None = Field(default=None, max_length=120)
+    location_label: str | None = Field(default=None, max_length=160)
+
+    @field_validator("url")
+    @classmethod
+    def _valid_youtube_url(cls, value: str) -> str:
+        return validate_youtube_url(value)
+
+    @field_validator("creator_name", "location_label")
+    @classmethod
+    def _clean_opt_text(cls, value: str | None) -> str | None:
+        if value is None:
+            return None
+        clean = value.strip()
+        if not clean:
+            return None
+        if has_control_chars(clean, allow_newlines=False):
+            raise ValueError("Câmpul conține caractere de control invalide.")
+        return clean
+
+
+@router.post("/{moment_id}/youtube-ingest", status_code=201)
+async def ingest_youtube_stream(
+    moment_id: str,
+    body: YoutubeIngestRequest,
+    request: Request,
+):
+    """Importă un livestream YouTube sau un clip YouTube direct ca asset 'livestream' în moment."""
+    with db_session() as conn:
+        moment = require_moment(conn, moment_id)
+        festival_id = moment["festival_id"]
+        require_festival_access(conn, festival_id, request)
+        if moment["status"] in ("analyzing_ai", "rendering_media"):
+            raise HTTPException(
+                status_code=409,
+                detail="Nu poți importa un stream cât timp momentul este în procesare.",
+            )
+        stage_fallback = moment["stage_name"]
+
+    file_id = new_id("asset")
+    dest = STORAGE_DIR / "raw" / festival_id / moment_id / f"{file_id}.mp4"
+    saved_paths: list[Path] = []
+
+    try:
+        yt_info = await asyncio.to_thread(
+            download_youtube_stream,
+            body.url,
+            dest,
+            clip_duration_sec=body.clip_duration_sec,
+            start_sec=body.start_sec,
+        )
+        saved_paths.append(dest)
+
+        pre_res = await asyncio.to_thread(_preprocess, "video", dest, file_id)
+        thumb_path, proxy_path, duration, width, height = pre_res
+        for url_path in (thumb_path, proxy_path):
+            if url_path:
+                saved_paths.append(STORAGE_DIR / url_path.removeprefix("/storage/"))
+
+        safe_title = yt_info["title"]
+        safe_orig_name = f"{safe_title}.mp4"
+        creator = body.creator_name or yt_info["uploader"] or "YouTube Live"
+        loc = resolve_asset_location(
+            festival_id,
+            exif_meta=None,
+            form_lat=None,
+            form_lng=None,
+            form_label=body.location_label or stage_fallback,
+        )
+
+        with db_session() as conn:
+            current = require_moment(conn, moment_id)
+            if current["status"] in ("analyzing_ai", "rendering_media"):
+                raise HTTPException(
+                    status_code=409,
+                    detail="Momentul a intrat în procesare în timpul importului YouTube.",
+                )
+            conn.execute(
+                """
+                INSERT INTO assets (file_id, moment_id, festival_id, source, media_type, original_path,
+                                    thumb_path, proxy_path, size_bytes, duration_sec, width, height,
+                                    original_name, contributor_tag, creator_name, creator_role,
+                                    location_label, latitude, longitude,
+                                    zone_id, location_source, location_confidence, captured_at)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                """,
+                (
+                    file_id,
+                    moment_id,
+                    festival_id,
+                    "livestream",
+                    "video",
+                    public_url(dest),
+                    thumb_path,
+                    proxy_path,
+                    yt_info["size_bytes"],
+                    duration,
+                    width,
+                    height,
+                    safe_orig_name,
+                    "YouTube Live",
+                    creator,
+                    "videographer",
+                    loc["location_label"],
+                    loc["latitude"],
+                    loc["longitude"],
+                    loc["zone_id"],
+                    loc["location_source"],
+                    loc["location_confidence"],
+                    loc["captured_at"],
+                ),
+            )
+            created = _serialize_asset(
+                conn.execute("SELECT * FROM assets WHERE file_id = ?", (file_id,)).fetchone()
+            )
+    except HTTPException:
+        for path in saved_paths:
+            path.unlink(missing_ok=True)
+        raise
+    except ValueError as exc:
+        for path in saved_paths:
+            path.unlink(missing_ok=True)
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+    except Exception as exc:
+        for path in saved_paths:
+            path.unlink(missing_ok=True)
+        logger.exception("ingest_youtube_stream a eșuat pentru moment=%s", moment_id)
+        raise HTTPException(
+            status_code=502,
+            detail=f"YouTube import failed: {sanitize_error_detail(exc)}",
+        ) from exc
+
+    return {
+        "moment_id": moment_id,
+        "asset": created,
+        "youtube": {
+            "title": yt_info["title"],
+            "uploader": yt_info["uploader"],
+            "is_live": yt_info["is_live"],
+        },
+    }

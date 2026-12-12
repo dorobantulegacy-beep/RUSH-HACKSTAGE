@@ -849,6 +849,48 @@ export const rushApi = {
     return normalizeAsset(resp.asset);
   },
 
+  async ingestYoutubeStream(
+    momentId: string,
+    payload: {
+      url: string;
+      clipDurationSec?: number;
+      startSec?: number;
+      creatorName?: string;
+      locationLabel?: string;
+    },
+    festivalId?: string
+  ): Promise<{
+    moment_id: string;
+    asset: IngestAsset;
+    youtube: { title: string; uploader: string; is_live: boolean };
+  }> {
+    const resp = await request<{
+      moment_id: string;
+      asset: Record<string, unknown>;
+      youtube: { title: string; uploader: string; is_live: boolean };
+    }>(`/api/moments/${encodeURIComponent(momentId)}/youtube-ingest`, {
+      method: "POST",
+      festivalId,
+      timeoutMs: 240000,
+      body: JSON.stringify({
+        url: payload.url,
+        clip_duration_sec: payload.clipDurationSec ?? 90,
+        ...(typeof payload.startSec === "number"
+          ? { start_sec: payload.startSec }
+          : {}),
+        ...(payload.creatorName ? { creator_name: payload.creatorName } : {}),
+        ...(payload.locationLabel
+          ? { location_label: payload.locationLabel }
+          : {}),
+      }),
+    });
+    return {
+      moment_id: resp.moment_id,
+      asset: normalizeAsset(resp.asset),
+      youtube: resp.youtube,
+    };
+  },
+
   processMoment(
     momentId: string,
     festivalId?: string
