@@ -717,10 +717,11 @@ export const rushApi = {
   },
 
   /**
-   * Real multipart/form-data upload with progress reporting (0–100)
-   * used by both Desktop UploadHub and Mobile QR Upload page.
+   * Real multipart/form-data upload with automatic batching (<= 40 MB / 10 files per POST)
+   * so large bursts of 50–300 raw DSLR photos never trigger Cloudflare's 100 MB 413 limit,
+   * with smooth cumulative progress reporting (0–100) for Desktop and Mobile QR Upload.
    */
-  uploadMomentAssets(
+  async uploadMomentAssets(
     momentId: string,
     files: File[],
     options?: {
@@ -735,82 +736,153 @@ export const rushApi = {
       onProgress?: (percent: number) => void;
     }
   ): Promise<{ assets: IngestAsset[] }> {
-    return new Promise((resolve, reject) => {
-      const form = new FormData();
-      files.forEach((file) => form.append("files", file));
-      if (options?.source) {
-        form.append("source", options.source);
-      }
-      if (options?.contributorTag) {
-        form.append("contributor_tag", options.contributorTag);
-      }
-      if (options?.creatorName) {
-        form.append("creator_name", options.creatorName);
-      }
-      if (options?.creatorRole) {
-        form.append("creator_role", options.creatorRole);
-      }
-      if (options?.locationLabel) {
-        form.append("location_label", options.locationLabel);
-      }
+    const MAX_BATCH_BYTES = 40 * 1024 * 1024; // Keep well below Cloudflare's 100 MB per-request limit
+    const MAX_BATCH_FILES = 10;
+
+    const batches: File[][] = [];
+    let currentBatch: File[] = [];
+    let currentBytes = 0;
+
+    for (const file of files) {
+      const fSize = Math.max(file.size || 0, 1);
       if (
-        typeof options?.latitude === "number" &&
-        typeof options?.longitude === "number"
+        currentBatch.length > 0 &&
+        (currentBytes + fSize > MAX_BATCH_BYTES ||
+          currentBatch.length >= MAX_BATCH_FILES)
       ) {
-        form.append("latitude", String(options.latitude));
-        form.append("longitude", String(options.longitude));
+        batches.push(currentBatch);
+        currentBatch = [];
+        currentBytes = 0;
       }
+      currentBatch.push(file);
+      currentBytes += fSize;
+    }
+    if (currentBatch.length > 0) {
+      batches.push(currentBatch);
+    }
 
-      const xhr = new XMLHttpRequest();
-      xhr.open(
-        "POST",
-        `${getApiBaseUrl()}/api/moments/${encodeURIComponent(momentId)}/assets`
-      );
+    const totalBytes = Math.max(
+      1,
+      files.reduce((sum, f) => sum + Math.max(f.size || 0, 1), 0)
+    );
+    let completedBytes = 0;
+    const allAssets: IngestAsset[] = [];
 
-      if (options?.festivalId) {
-        const token = getFestivalAccessToken(options.festivalId);
-        if (token) {
-          xhr.setRequestHeader("X-Festival-Token", token);
+    const uploadSingleBatch = (
+      batchFiles: File[],
+      batchBytes: number
+    ): Promise<IngestAsset[]> =>
+      new Promise((resolve, reject) => {
+        const form = new FormData();
+        batchFiles.forEach((file) => form.append("files", file));
+        if (options?.source) {
+          form.append("source", options.source);
         }
-      }
-
-      xhr.upload.onprogress = (ev) => {
-        if (ev.lengthComputable && options?.onProgress) {
-          options.onProgress(Math.round((ev.loaded / ev.total) * 100));
+        if (options?.contributorTag) {
+          form.append("contributor_tag", options.contributorTag);
         }
-      };
+        if (options?.creatorName) {
+          form.append("creator_name", options.creatorName);
+        }
+        if (options?.creatorRole) {
+          form.append("creator_role", options.creatorRole);
+        }
+        if (options?.locationLabel) {
+          form.append("location_label", options.locationLabel);
+        }
+        if (
+          typeof options?.latitude === "number" &&
+          typeof options?.longitude === "number"
+        ) {
+          form.append("latitude", String(options.latitude));
+          form.append("longitude", String(options.longitude));
+        }
 
-      xhr.onload = () => {
-        if (xhr.status >= 200 && xhr.status < 300) {
-          try {
-            const parsed = JSON.parse(xhr.responseText);
-            const rawList = Array.isArray(parsed) ? parsed : parsed.assets ?? [];
-            resolve({
-              assets: rawList.map((item: Record<string, unknown>) =>
-                normalizeAsset(item)
-              ),
-            });
-          } catch {
-            resolve({ assets: [] });
+        const xhr = new XMLHttpRequest();
+        xhr.open(
+          "POST",
+          `${getApiBaseUrl()}/api/moments/${encodeURIComponent(momentId)}/assets`
+        );
+
+        if (options?.festivalId) {
+          const token = getFestivalAccessToken(options.festivalId);
+          if (token) {
+            xhr.setRequestHeader("X-Festival-Token", token);
           }
-        } else {
-          reject(
-            new ApiError(
-              `Upload failed (${xhr.status})`,
-              xhr.status,
-              xhr.responseText
-            )
-          );
         }
-      };
 
-      xhr.onerror = () =>
-        reject(new ApiError("Network error while uploading assets", 0));
-      xhr.ontimeout = () =>
-        reject(new ApiError("Upload timed out", 408));
-      xhr.timeout = 120000;
-      xhr.send(form);
-    });
+        xhr.upload.onprogress = (ev) => {
+          if (ev.lengthComputable && options?.onProgress) {
+            const batchFraction = ev.total > 0 ? ev.loaded / ev.total : 0;
+            const overall = Math.min(
+              99,
+              Math.round(
+                ((completedBytes + batchFraction * batchBytes) / totalBytes) *
+                  100
+              )
+            );
+            options.onProgress(overall);
+          }
+        };
+
+        xhr.onload = () => {
+          if (xhr.status >= 200 && xhr.status < 300) {
+            try {
+              const parsed = JSON.parse(xhr.responseText);
+              const rawList = Array.isArray(parsed)
+                ? parsed
+                : parsed.assets ?? [];
+              resolve(
+                rawList.map((item: Record<string, unknown>) =>
+                  normalizeAsset(item)
+                )
+              );
+            } catch {
+              resolve([]);
+            }
+          } else if (xhr.status === 413) {
+            reject(
+              new ApiError(
+                "Single file exceeds Cloudflare's 100 MB tunnel limit — use a smaller clip, YouTube Live URL, or upload directly on http://localhost:3001.",
+                413
+              )
+            );
+          } else {
+            const rawText = (xhr.responseText || "").trim();
+            const isHtml = rawText.startsWith("<");
+            reject(
+              new ApiError(
+                isHtml
+                  ? `Upload failed with HTTP ${xhr.status}. Please retry.`
+                  : `Upload failed (${xhr.status})`,
+                xhr.status,
+                isHtml ? undefined : rawText
+              )
+            );
+          }
+        };
+
+        xhr.onerror = () =>
+          reject(new ApiError("Network error while uploading assets", 0));
+        xhr.ontimeout = () => reject(new ApiError("Upload timed out", 408));
+        xhr.timeout = 180000;
+        xhr.send(form);
+      });
+
+    for (const batch of batches) {
+      const batchBytes = batch.reduce(
+        (sum, f) => sum + Math.max(f.size || 0, 1),
+        0
+      );
+      const uploaded = await uploadSingleBatch(batch, batchBytes);
+      allAssets.push(...uploaded);
+      completedBytes += batchBytes;
+      options?.onProgress?.(
+        Math.min(100, Math.round((completedBytes / totalBytes) * 100))
+      );
+    }
+
+    return { assets: allAssets };
   },
 
   deleteMomentAsset(
