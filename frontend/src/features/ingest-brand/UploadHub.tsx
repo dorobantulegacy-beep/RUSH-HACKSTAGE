@@ -260,7 +260,7 @@ export function UploadHub({
       ? "video_only"
       : null;
 
-  const canRunAi = detectedMode !== null && !isUploading;
+  const canRunAi = detectedMode !== null && !isUploading && !isImportingYoutube;
 
   const detectedModeLabel =
     detectedMode === "full"
@@ -272,8 +272,8 @@ export function UploadHub({
       : preferredMode === "photo_only"
       ? `Add ${Math.max(1, 4 - photoCount)} more photo(s) for Carousel`
       : preferredMode === "video_only"
-      ? "Drop at least 1 video or live clip for Reel"
-      : "Drop 4+ photos and/or 1+ video clip";
+      ? "Drop 1+ video clip or paste a YouTube Live link for Reel"
+      : "Drop 4+ photos and/or 1+ video clip (or YouTube Live)";
 
   const visibleAssets = useMemo(() => {
     const q = searchQuery.trim().toLowerCase();
@@ -327,13 +327,15 @@ export function UploadHub({
     if (!files || files.length === 0) return;
     const rawPhotoRe = /\.(arw|dng|tif|tiff|bmp|heic|heif)$/i;
     const videoRe = /\.(mp4|mov|m4v|webm|mkv|avi)$/i;
-    const valid = Array.from(files).filter(
-      (f) =>
-        f.type.startsWith("image/") ||
-        f.type.startsWith("video/") ||
-        rawPhotoRe.test(f.name) ||
-        videoRe.test(f.name)
-    );
+    const isPhotoFile = (f: File) =>
+      f.type.startsWith("image/") || rawPhotoRe.test(f.name);
+    const isVideoFile = (f: File) =>
+      f.type.startsWith("video/") || videoRe.test(f.name);
+    const valid = Array.from(files).filter((f) => {
+      if (preferredMode === "photo_only") return isPhotoFile(f);
+      if (preferredMode === "video_only") return isVideoFile(f);
+      return isPhotoFile(f) || isVideoFile(f);
+    });
     if (valid.length > 0) {
       onUploadFiles(valid, {
         creatorName: creatorName.trim() || undefined,
@@ -559,10 +561,18 @@ export function UploadHub({
                   <h2 className="text-lg sm:text-xl font-semibold tracking-[-0.02em] text-ink">
                     {assets.length > 0
                       ? `${assets.length} files loaded (${photoCount} photos · ${totalVideos} videos)`
+                      : preferredMode === "photo_only"
+                      ? "Drop raw stage photos here"
+                      : preferredMode === "video_only"
+                      ? "Drop video clips or paste a YouTube Live link"
                       : "Drop raw stage photos & clips here"}
                   </h2>
                   <p className="mt-1 text-[13px] text-ink-2">
-                    Up to 300 raw files (JPG, PNG, Sony .ARW, MP4/MOV) · auto-dedupes bursts &amp; scans livestream audio hype.
+                    {preferredMode === "photo_only"
+                      ? "4–300 raw photos (JPG, PNG, Sony .ARW, HEIC) · EXIF GPS zone tagging & AI culling for 4:5 Carousel."
+                      : preferredMode === "video_only"
+                      ? "Upload MP4/MOV clips or import directly from YouTube Live below · AI hype scan for 9:16 TikTok Reel."
+                      : "Up to 300 raw files (JPG, PNG, Sony .ARW, MP4/MOV) or YouTube Live · generates 4:5 Carousel + 9:16 Reel."}
                   </p>
                   {aiStatus && (
                     <div className="mt-2.5 flex flex-wrap items-center justify-center sm:justify-start gap-1.5">
@@ -591,7 +601,13 @@ export function UploadHub({
                   onClick={() => fileInputRef.current?.click()}
                   className="rounded-full border border-ink/[0.14] bg-well px-4 py-2.5 text-[13px] font-medium text-ink hover:border-ink/[0.22] hover:bg-elevated"
                 >
-                  {assets.length > 0 ? "+ Add files" : "Choose files"}
+                  {assets.length > 0
+                    ? "+ Add files"
+                    : preferredMode === "photo_only"
+                    ? "Choose photos"
+                    : preferredMode === "video_only"
+                    ? "Choose videos"
+                    : "Choose files"}
                 </button>
                 <button
                   type="button"
@@ -604,8 +620,8 @@ export function UploadHub({
               </div>
             </div>
 
-            {/* YouTube Live / Stream URL Import Bar */}
-            {onIngestYoutubeUrl && (
+            {/* YouTube Live / Stream URL Import Bar — ONLY in Video/Live or Full Package modes */}
+            {onIngestYoutubeUrl && preferredMode !== "photo_only" && (
               <div
                 className={`mt-5 rounded-2xl border p-3 transition-colors ${
                   preferredMode === "video_only"
